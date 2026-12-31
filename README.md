@@ -1,0 +1,207 @@
+<div align="center">
+
+<sub><code>HORO—01</code> &nbsp;·&nbsp; 54 MM PLANETARY EDITION &nbsp;·&nbsp; INDUSTRIAL DESIGN CASE STUDY</sub>
+
+# Horology 54 mm Planetary WDT
+
+A seamless, magnetic planetary puck-distribution tool tailored to the Breville Barista Express (`BES870XL`).<br>
+True `37T / 13T / 11T` epicyclic gearbox, **`99.5%` coverage in 4 turns** (`99.8%` in 6), bottom-up captive assembly.
+
+<br>
+
+<img src="docs/images/hero_01_espresso_bar.jpg" alt="Horology 54 mm Planetary WDT seated on a brushed stainless Breville 54 mm portafilter" width="100%">
+
+<sub>Fig. 1 — Matte obsidian PETG with a single flush terracotta AMS index dot, seated magnetically on a stock Breville 54 mm portafilter.</sub>
+
+</div>
+
+<br>
+
+| | |
+| :--- | :--- |
+| **Dimensions** | `Ø82.0 × 42.7 mm` tool · `Ø82.0 × 61.7 mm` docked column |
+| **Material** | Matte PETG (`152.4 cm³` / `~93 g` tool · `218.9 cm³` / `~133 g` with dock) |
+| **Gearbox** | `37T` fixed ring · `3× 13T` identical planets · `11T` Sun (`4.36×` speed) |
+| **Coverage** | **`99.5% / 99.0%`** in **4 turns** · **`99.8% / 99.8%`** in 6 *(outer `5 mm` band)* |
+| **Parts** | `6` printed parts (`5` unique STLs) + `4` small Amazon OTS hardware SKUs |
+| **Assembly** | Bottom-up captive: `8×` N52 magnets (CA) · `3× M3×16` screws · `1×` dowel |
+| **Supports** | None on gears, cap & dock · PLA zero-gap interface only under rim shelf |
+| **Printer** | Bambu Lab P2S + AMS 2 Pro · `0.4 mm` hardened steel nozzle · Textured PEI |
+| **Files** | OpenSCAD + watertight STLs · [`stl/`](stl/) · [`wdt_54mm_planetary_gearbox.scad`](wdt_54mm_planetary_gearbox.scad) |
+
+---
+
+## 01 — Brief
+
+Handheld WDT tools are inconsistent, and most geared alternatives either miss the basket perimeter, bind on cheap printed pins, or require clumsy bayonet twist-locks that spill grounds on the counter.
+
+The goal was a calm, monolithic desk object—free of visible fasteners or waist seams—that snaps magnetically onto the stock Breville 54 mm rim, locks against rotation with three solid ear feet, and sweeps **>99%** of the puck floor in just four effortless turns of the crown.
+
+<br>
+
+<p align="center">
+  <img src="docs/images/tech_cross_section.png" alt="True-to-scale CAD cross-section showing magnet flutes, bottom-up planet clearance, M3 retention, and Sun gear cradle" width="100%">
+  <br><sub>Fig. 2 — Verified Section A–A cross-section showing vertical magnet flutes, M3×16 button-head retention, and the Detail A Sun gear cradle.</sub>
+</p>
+
+---
+
+## 02 — Approach
+
+Three decisions shaped everything else.
+
+1. **Balance the forces with true epicyclic math.** Satisfying $Z_r = Z_s + 2Z_p$ (`37 = 11 + 2×13`), $(Z_r + Z_s)/3 = 16 \in \mathbb{Z}$, and $\gcd(37,13) = 1$ cancels radial load across three identical `120°` planets while spinning the bronze-accented `11T` Sun gear **`4.36×` faster** than the cap through the center of the puck.
+2. **Design for bottom-up captive assembly.** Planets sweep `Ø51.60 mm`—wider than the `Ø42.30 mm` ring gear tip bore—so the chamber stays open underneath (`Ø52.80 mm`) and `3× M3×16` screws retain all planets cleanly from below while cradling the `11T` Sun teeth with **no screw at center**.
+3. **Coprime needle count, one uniform cut.** Placing **`5` needles @ `72°`** on each planet (`gcd(5,3) = gcd(5,13) = gcd(5,37) = 1`) eliminates lobe stacking and reaches **`99.5%`** coverage in 4 turns—while keeping **all `17` needles (`15×` planet + `2×` Sun) at the exact same `29.8 mm` cut** from standard `40 mm` WDT wire. All `8×` N52 discs slide up vertical flutes **after printing** to clear the Bambu P2S ferromagnetic hardened steel nozzle.
+
+---
+
+## 03 — Form
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/images/hero_02_docked_profile.jpg" alt="Horology WDT resting flush on its matching Ø82 mm seamless dock on oiled walnut" width="100%">
+      <br><sub>Fig. 3 — Docked `61.7 mm` vertical column on walnut. Three quiet horizontal lines: dock seam, `0.8 mm` floating shadow gap, and `120` Leica-style vertical micro-knurl flutes.</sub>
+    </td>
+    <td width="50%">
+      <img src="docs/images/hero_03_gearbox_macro.jpg" alt="Macro view into the open 37T / 3x13T / 11T epicyclic planetary gearbox" width="100%">
+      <br><sub>Fig. 4 — Open planetary train: `37T` obsidian ring, three identical slate-gray `13T` planets with circular needle flanges, and the warm terracotta-bronze `11T` Sun gear (`m = 1.20 mm`, `20° PA`).</sub>
+    </td>
+  </tr>
+</table>
+
+**Finish.** Print the body, cap, and dock face-down or vertically in matte obsidian PETG on a textured PEI sheet to unify the surface grain and soften layer reflections. Printing `sun_11t` in terracotta or bronze PETG mirrors the single flush `Ø4.2 mm` AMS index dot on the crown.
+
+<br>
+
+<p align="center">
+  <img src="docs/images/tech_sweep_coverage.png" alt="Sweep coverage progression at 3, 4, and 6 turns for the upgraded 5x @ 72 deg (17-needle) layout" width="100%">
+  <br><sub>Fig. 5 — Upgraded `5× @ 72°` (`17` needles) sweep across the `Ø51.0 mm` floor (`r_eff = 1.00 mm`, `0.25 mm` grid): <strong>97.8% / 94.3%</strong> (3 turns) → <strong>99.5% / 99.0%</strong> (4 turns) → <strong>99.8% / 99.8%</strong> (6 turns).</sub>
+</p>
+
+---
+
+## 04 — Details
+
+<p align="center">
+  <img src="docs/images/horology_exploded.jpg" alt="Exploded vertical studio teardown of all printed parts, 6810-2RS bearing, M3 screws, dowel pin, needles, and magnets" width="76%">
+  <br><sub>Fig. 6 — Exploded assembly from the flush terracotta AMS dot down through the planetary core, `8×` N52 magnets, and matching storage dock.</sub>
+</p>
+
+| Part | Qty | Size (mm) | Print orientation | Why |
+| :--- | :---: | :--- | :--- | :--- |
+| **01 Monolith body** | `1×` | `Ø82.0 × 32.9` | Right-side-up | Keeps the `37T` ring gear and `6810-2RS` outer seat concentric. Needs PLA zero-gap interface only under rim shelf & 3 ear notches. |
+| **02 Planet gear (`13T`)** | **`3×`** | `Ø22.8 × 10.2` | Right-side-up (`0.12 mm`) | Zero supports. Clean `m = 1.20` teeth, `Ø6.2×2.0 mm` recessed M3 counterbore, and **`5` bottom needle funnels @ `72°`**. |
+| **03 Sun gear (`11T`)** | `1×` | `Ø15.3 × 10.35` | **Upside-down** | `11T` gear sits flat on Textured PEI so the smaller `Ø5.0 mm` needle flange prints straight upward with zero supports. |
+| **04 Monolith cap + dot** | `1×` | `Ø82.0 × 16.3` | **Hero face down** | Textures the top face seamlessly on PEI while fusing the flush `Ø4.2 mm` terracotta index dot as one AMS object. |
+| **05 Monolith dock** | `1×` | `Ø82.0 × 23.0` | Right-side-up | Zero supports. `16.0 mm` deep well clears `11.5 mm` needle overhang with `3` dust-drain vents. |
+
+<details>
+<summary><b>Joinery, tolerances &amp; verification audit (20/20 PASS)</b></summary>
+
+<br>
+
+| Feature / Joint | CAD Value | Margin / Result |
+| :--- | :--- | :--- |
+| Basket rim bore | `Ø63.00 mm` | `+0.50 mm` slip over `Ø62.5 mm` IMS B62.52 rim |
+| PF barrel bore & ear slots | `Ø66.0 mm` · `44°` | Clears `~64 mm` barrel & `22 mm` ear chord (`+3.1°`) |
+| Magnet pockets (`8×` vertical flutes) | `Ø6.08 × 3.10 mm` | `0.10 mm` rim recess · `0.90 mm` roof · `0.96 mm` inner wall |
+| Planet chamber entry | `Ø52.80 mm` | Clears `Ø51.60 mm` planet sweep (`+0.60 mm/side`) |
+| Gear backlash & Sun-Planet mesh | `0.10 mm/flank` | `5.85 / 6.00 mm` (`97.5%`) axial overlap · `0` tooth collisions |
+| `3× M3×16` planet retention | `Ø6.2×2.0` c-bore · `Ø2.65` pilot | `0.35 mm` head recess · `6.70 mm` grip (`~13.4` turns) · `1.80 mm` headroom |
+| `11T` Sun cradle (no screw) | `+0.15 mm` axial gap | `4.65 mm` radial shelf on `3×` planet flanges |
+| Center dowel (`Ø3×16 mm` `h6`) | `Ø2.95` press · `6.75` blind bore | `0.20 mm` tip clearance · `0.40 mm` solid barrier above sockets |
+| Cap-to-Sun / Planet axial clearance | `Z_asm = 15.90 mm` | `0.95 mm` above Sun · `1.10 mm` above planets |
+| Planet needle spacing (`5× @ 72°`) | `r = 10.45 mm` | `12.29 mm` pitch (`11.14 mm` web between funnels) |
+| Mesh watertightness | `8/8` STLs | `open = 0` · `non_manifold = 0` · `zmin = 0.000` · `9/9` 3D sweeps clear |
+
+</details>
+
+<details>
+<summary><b>Off-the-shelf hardware BOM (Amazon)</b></summary>
+
+<br>
+
+| Qty | Item | Spec | Copy-Paste Search | Est. Cost |
+| :---: | :--- | :--- | :--- | ---: |
+| `1` | Main bearing | `6810-2RS` (`50×65×7 mm`) · light press | `6810-2RS bearing 50x65x7mm` | ~$8–$14 |
+| `3` | Button-head screws | `M3 × 16 mm` SS ISO 7380 · retains `3×` planets | `M3 x 16mm stainless button head socket cap screws` | ~$6–$8 |
+| `1` | Dowel pin | `Ø3 × 16 mm` (`h6`) SS · center Sun axle | `3mm x 16mm stainless steel dowel pins` | ~$7–$9 |
+| `8` | Disc magnets | `Ø6 × 3 mm` N52 · vertical flutes + CA glue | `6x3mm N52 neodymium disc magnets` | ~$8–$12 |
+| `17` | WDT wire | `0.35 × 29.8 mm` · **all 17 identical cuts** | `0.35mm espresso WDT replacement needles 40mm` | ~$6–$10 |
+
+Also on hand: **thin CA glue** (mandatory for the `8×` magnets), optional food-safe silicone grease for the four `Ø3.25 mm` bores, and optional clear nail polish or PTFE tape on the M3 threads. *(Avoid direct liquid anaerobic Loctite on printed plastics.)*
+
+</details>
+
+---
+
+## 05 — Assembly
+
+<p align="center">
+  <img src="docs/images/horology_assembly_kit.jpg" alt="Complete flat-lay assembly kit of Horology WDT on travertine workbench showing 5-hole planet gears and empty magnet flutes" width="100%">
+  <br><sub>Fig. 7 — Complete printed and OTS hardware layout before bottom-up assembly. Note the pentagon 5-hole needle pattern on the inverted `planet_13t` gear and empty magnet flutes.</sub>
+</p>
+
+1. **Seat the magnets.** Slide `8× Ø6×3 mm` N52 discs straight up the `8` vertical flutes inside `monolith_body` with **one drop of thin CA glue** behind each magnet. Confirm they sit `0.10 mm` recessed above the steel rim face and wipe away excess glue.
+2. **Press the bearing.** Light-press the `6810-2RS` bearing evenly into the top seat of `monolith_body`.
+3. **Fit the crown & center pin.** Press the single `Ø3×16 mm` dowel pin into the **center** `Ø2.95 mm` blind bore of `monolith_cap`, then press the `Ø50 mm` cap hub into the inner steel race of the `6810-2RS`.
+4. **Load the planetary train (upside down).** Flip the housing over. Lightly grease the four `Ø3.25 mm` running bores. Drop `sun_11t` onto the center dowel (`11T` teeth facing into the ring cavity), then slide all **`3×` identical `planet_13t`** gears straight down through the `Ø52.8 mm` chamber onto the `120°` mesh positions so their lower flanges cradle the `11T` Sun teeth.
+5. **Fasten & add needles.** Install `3× M3×16 mm` button-head screws from underneath: snug gently until a planet starts to drag, then **back off `½ turn` (`~0.25–0.30 mm` spin play)**. Spin the crown to confirm smooth `4.36×` Sun whirl, then press all **`17× 29.8 mm`** needles into the bottom funnels (`5×`/planet @ `72°` + `2×` Sun).
+
+*All 17 needles remain pull-out replaceable from underneath without disassembling the gearbox.*
+
+---
+
+## 06 — Print &amp; Files
+
+Start with the two calibration prints (`~27 min` total in PLA) before printing the full PETG build.
+
+| Setting | Value |
+| :--- | :--- |
+| Nozzle / bed | `0.4 mm` hardened steel · Textured PEI |
+| Layer height | `0.12 mm` (`planet_13t`, `sun_11t`) · `0.16 mm` (`body`, `cap`, `dock`) |
+| Walls | `Arachne`, `4` loops · `5` top / `5` bottom |
+| Infill | `20%` gyroid (`100%` concentric on gear teeth naturally via `4` walls) |
+| Supports | Off everywhere · **PLA zero-gap support interface** only under `monolith_body` rim shelf & 3 ear notches |
+| Filament | Dry matte obsidian PETG + terracotta/bronze PETG accent |
+
+<details>
+<summary><b>Individual STL files (`stl/` — all 8/8 watertight, Z_min = 0.000)</b></summary>
+
+<br>
+
+| Part | Qty | Volume | Triangles | File |
+| :--- | :---: | ---: | ---: | :--- |
+| 01 Monolith body (`37T` ring) | `1×` | `82.29 cm³` | `9,044` | [`monolith_body.stl`](stl/monolith_body.stl) |
+| 02 Planet gear (`13T`, `5× @ 72°`) | `3×` | `2.62 cm³` ea | `3,968` | [`planet_13t.stl`](stl/planet_13t.stl) |
+| 03 Sun gear (`11T`, print inverted) | `1×` | `0.76 cm³` | `2,156` | [`sun_11t.stl`](stl/sun_11t.stl) |
+| 04 Monolith cap (`120` knurls) | `1×` | `61.45 cm³` | `7,052` | [`monolith_cap.stl`](stl/monolith_cap.stl) |
+| 04b AMS flush terracotta dot | `1×` | `0.01 cm³` | `124` | [`monolith_cap_dot.stl`](stl/monolith_cap_dot.stl) |
+| 05 Monolith storage dock | `1×` | `66.55 cm³` | `3,048` | [`monolith_dock.stl`](stl/monolith_dock.stl) |
+| Calibration: PF 3-ear fit ring | `1×` | — | `2,388` | [`test_feet_ring.stl`](stl/test_feet_ring.stl) |
+| Calibration: bearing/dowel/M3/needle strip | `1×` | — | `2,388` | [`test_fit_coupon.stl`](stl/test_fit_coupon.stl) |
+
+</details>
+
+<details>
+<summary><b>Regenerate from parametric source</b></summary>
+
+<br>
+
+Every clearance, involute profile, needle coordinate, and DFM assertion lives in [`wdt_54mm_planetary_gearbox.scad`](wdt_54mm_planetary_gearbox.scad) with matching parameters documented in [`parameters.csv`](parameters.csv).
+
+```bash
+openscad --export-format=asciistl -D 'part="planet_13t"' -o stl/planet_13t.stl wdt_54mm_planetary_gearbox.scad
+```
+
+```text
+54mm-portafilter-planetary-wdt-tool/
+├── wdt_54mm_planetary_gearbox.scad   parametric OpenSCAD source
+├── parameters.csv                    key dimensions & tolerances
+├── stl/                              8 verified watertight STLs
+└── docs/images/                      studio renders & technical drawings
+```
+
+</details>

@@ -1,0 +1,9 @@
+# Scratch / raw OpenSCAD inspection renders (kept out of repo)
+previews/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+*.log
