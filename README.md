@@ -205,6 +205,7 @@ Primary B-Rep CAD lives in modular **CadQuery** scripts under [`cad/`](cad/) (sh
 
 ```bash
 python3 cad/build_all.py
+blender --background --python scripts/render_blender.py -- all
 ```
 
 ```text
@@ -212,10 +213,11 @@ python3 cad/build_all.py
 ├── cad/                              modular CadQuery source (1 script/part + build_all.py)
 ├── parts/                            8 individual B-Rep STEP + STL parts
 ├── plates/                           Bambu P2S full build + calibration plates (STEP + STL)
+├── scripts/render_blender.py         headless Blender 4.0 Cycles renderer (real STLs, zero AI)
 ├── stl/                              OpenSCAD fallback watertight STLs
 ├── wdt_54mm_planetary_gearbox.scad   OpenSCAD reference assembly
 ├── parameters.csv                    key dimensions & tolerances
-└── docs/images/                      studio renders & technical drawings
+└── docs/images/                      Blender Cycles CAD renders & technical drawings
 ```
 
 </details>
