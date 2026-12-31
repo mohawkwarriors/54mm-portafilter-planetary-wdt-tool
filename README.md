@@ -27,7 +27,7 @@ True `37T / 13T / 11T` epicyclic gearbox, **`99.5%` coverage in 4 turns** (`99.8
 | **Assembly** | Bottom-up captive: `8×` N52 magnets (CA) · `3× M3×16` screws · `1×` dowel |
 | **Supports** | None on gears, cap & dock · PLA zero-gap interface only under rim shelf |
 | **Printer** | Bambu Lab P2S + AMS 2 Pro · `0.4 mm` hardened steel nozzle · Textured PEI |
-| **Files** | OpenSCAD + watertight STLs · [`stl/`](stl/) · [`wdt_54mm_planetary_gearbox.scad`](wdt_54mm_planetary_gearbox.scad) |
+| **Files** | Native B-Rep **STEP + STL** · [`plates/`](plates/) · [`parts/`](parts/) · [`cad/`](cad/) |
 
 ---
 
@@ -169,21 +169,30 @@ Start with the two calibration prints (`~27 min` total in PLA) before printing t
 | Supports | Off everywhere except **PLA zero-gap support interface** inside `monolith_body` under **all 3 ledges**: ear notches (`Z=6.0`), rim shelf (`Z=10.5`), and `37T` ring gear base (`Z=19.3`) |
 | Filament | Dry matte obsidian PETG + terracotta/bronze PETG accent |
 
+**Ready-to-slice plates (`256 × 256 mm` Bambu Lab P2S).** Import `.step` into Bambu Studio, OrcaSlicer, Fusion 360, or SolidCraft to keep curves exact; use `.stl` as a fallback.
+
+| Plate | Bed footprint | Min gap | File |
+| :--- | :--- | ---: | :--- |
+| Full build (all 6 parts + 3× planet + dot) | `190.4 × 178.0 × 32.9 mm` | `11.2 mm` | [`horology_p2s_plate_all.step`](plates/horology_p2s_plate_all.step) · [`.stl`](plates/horology_p2s_plate_all.stl) |
+| Calibration (`test_feet_ring` + `test_fit_coupon`) | `150.0 × 173.0 × 12.5 mm` | `17.0 mm` | [`horology_calibration_plate.step`](plates/horology_calibration_plate.step) · [`.stl`](plates/horology_calibration_plate.stl) |
+
 <details>
-<summary><b>Individual STL files (`stl/` — all 8/8 watertight, Z_min = 0.000)</b></summary>
+<summary><b>Individual parts (`parts/` — native B-Rep STEP + STL, all 8/8 valid solids)</b></summary>
 
 <br>
 
-| Part | Qty | Volume | Triangles | File |
-| :--- | :---: | ---: | ---: | :--- |
-| 01 Monolith body (`37T` ring) | `1×` | `82.28 cm³` | `8,796` | [`monolith_body.stl`](stl/monolith_body.stl) |
-| 02 Planet gear (`13T`, `5× @ 72°`) | `3×` | `2.62 cm³` ea | `3,968` | [`planet_13t.stl`](stl/planet_13t.stl) |
-| 03 Sun gear (`11T`, print inverted) | `1×` | `0.76 cm³` | `2,156` | [`sun_11t.stl`](stl/sun_11t.stl) |
-| 04 Monolith cap (`120` knurls) | `1×` | `61.45 cm³` | `7,052` | [`monolith_cap.stl`](stl/monolith_cap.stl) |
-| 04b AMS flush terracotta dot | `1×` | `0.01 cm³` | `124` | [`monolith_cap_dot.stl`](stl/monolith_cap_dot.stl) |
-| 05 Monolith storage dock | `1×` | `66.55 cm³` | `3,048` | [`monolith_dock.stl`](stl/monolith_dock.stl) |
-| Calibration: PF 3-ear fit ring | `1×` | `24.49 cm³` | `2,388` | [`test_feet_ring.stl`](stl/test_feet_ring.stl) |
-| Calibration: bearing/dowel/M3/needle strip | `1×` | `53.77 cm³` | `2,388` | [`test_fit_coupon.stl`](stl/test_fit_coupon.stl) |
+| Part | Qty | Volume | STEP (Fusion / SolidCraft) | STL | Source |
+| :--- | :---: | ---: | :--- | :--- | :--- |
+| 01 Monolith body (`37T` ring) | `1×` | `82.36 cm³` | [`step`](parts/01_monolith_body.step) | [`stl`](parts/01_monolith_body.stl) | [`01_monolith_body.py`](cad/01_monolith_body.py) |
+| 02 Planet gear (`13T`, `5× @ 72°`) | `3×` | `2.62 cm³` ea | [`step`](parts/02_planet_13t.step) | [`stl`](parts/02_planet_13t.stl) | [`02_planet_13t.py`](cad/02_planet_13t.py) |
+| 03 Sun gear (`11T`, print inverted) | `1×` | `0.76 cm³` | [`step`](parts/03_sun_11t.step) | [`stl`](parts/03_sun_11t.stl) | [`03_sun_11t.py`](cad/03_sun_11t.py) |
+| 04 Monolith cap (`120` knurls) | `1×` | `61.48 cm³` | [`step`](parts/04_monolith_cap.step) | [`stl`](parts/04_monolith_cap.stl) | [`04_monolith_cap.py`](cad/04_monolith_cap.py) |
+| 04b AMS flush terracotta dot | `1×` | `0.01 cm³` | [`step`](parts/04b_monolith_cap_dot.step) | [`stl`](parts/04b_monolith_cap_dot.stl) | [`04_monolith_cap.py`](cad/04_monolith_cap.py) |
+| 05 Monolith storage dock | `1×` | `66.57 cm³` | [`step`](parts/05_monolith_dock.step) | [`stl`](parts/05_monolith_dock.stl) | [`05_monolith_dock.py`](cad/05_monolith_dock.py) |
+| 06 Calibration: PF 3-ear fit ring | `1×` | `24.51 cm³` | [`step`](parts/06_test_feet_ring.step) | [`stl`](parts/06_test_feet_ring.stl) | [`06_test_feet_ring.py`](cad/06_test_feet_ring.py) |
+| 07 Calibration: fit test strip | `1×` | `53.76 cm³` | [`step`](parts/07_test_fit_coupon.step) | [`stl`](parts/07_test_fit_coupon.stl) | [`07_test_fit_coupon.py`](cad/07_test_fit_coupon.py) |
+
+*OpenCascade B-Rep volume matches [`wdt_54mm_planetary_gearbox.scad`](wdt_54mm_planetary_gearbox.scad) within `-0.02%` to `+0.09%`. All 16/16 analytical interference & bottom-up insertion sweeps = `0.000000 mm³`.*
 
 </details>
 
@@ -192,17 +201,20 @@ Start with the two calibration prints (`~27 min` total in PLA) before printing t
 
 <br>
 
-Every clearance, involute profile, needle coordinate, and DFM assertion lives in [`wdt_54mm_planetary_gearbox.scad`](wdt_54mm_planetary_gearbox.scad) with matching parameters documented in [`parameters.csv`](parameters.csv).
+Primary B-Rep CAD lives in modular **CadQuery** scripts under [`cad/`](cad/) (shared constants in [`cad/params.py`](cad/params.py), mirrored in [`parameters.csv`](parameters.csv)). The original single-file OpenSCAD reference is kept in [`wdt_54mm_planetary_gearbox.scad`](wdt_54mm_planetary_gearbox.scad).
 
 ```bash
-openscad --export-format=asciistl -D 'part="planet_13t"' -o stl/planet_13t.stl wdt_54mm_planetary_gearbox.scad
+python3 cad/build_all.py
 ```
 
 ```text
 54mm-portafilter-planetary-wdt-tool/
-├── wdt_54mm_planetary_gearbox.scad   parametric OpenSCAD source
+├── cad/                              modular CadQuery source (1 script/part + build_all.py)
+├── parts/                            8 individual B-Rep STEP + STL parts
+├── plates/                           Bambu P2S full build + calibration plates (STEP + STL)
+├── stl/                              OpenSCAD fallback watertight STLs
+├── wdt_54mm_planetary_gearbox.scad   OpenSCAD reference assembly
 ├── parameters.csv                    key dimensions & tolerances
-├── stl/                              8 verified watertight STLs
 └── docs/images/                      studio renders & technical drawings
 ```
 
