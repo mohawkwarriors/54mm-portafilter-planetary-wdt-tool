@@ -67,8 +67,8 @@ ear_slot_arc      = 44;     // Straddles 22 mm ear chord (~40.9° at R=31.5)
 monolith_od       = 82.0;   // Pure uninterrupted straight cylinder!
 shelf_top_z       = 4.0;    // Z_asm = 0..4 mm solid magnet & floor ring
 
-mag_bcd           = 60.8;   // R = 30.4 mm (0.96 mm inner wall to Ø52.8 bore!)
-mag_d             = 6.08;   // Snug press pocket + vertical entry flute (use 1 drop CA!)
+mag_bcd           = 60.9;   // R = 30.45 mm (0.95 mm inner wall to Ø52.8 bore!)
+mag_d             = 6.20;   // Prints ~6.05 mm on 0.4 mm nozzle (smooth N52 slide + CA!)
 mag_h             = 3.1;    // 0.1 mm recessed above steel rim -> near-zero air gap!
 mag_count         = 8;
 mag_phase_deg     = 4;
@@ -101,7 +101,7 @@ ring_gear_h       = 6.6;    // Z_asm = 8.8..15.4 mm
 
 // --- 4. Bearing, 3× M3 Planet Screws, 1× Sun Dowel & Micro-Knurl Cap ---------
 main_brg_od       = 65.10;  // Light press for 6810-2RS outer race (65.0 OD)
-main_brg_id       = 50.00;  // Firm press hub for 6810-2RS inner race (50.0 ID)
+main_brg_id       = 50.08;  // Firm press hub for 6810-2RS inner race (50.0 ID)
 main_brg_h        = 7.0;    // Z_asm = 15.4..22.4 mm
 
 dowel_len         = 16.0;   // 1× Ø3×16 mm SS pin (center Sun axle only!)
@@ -112,13 +112,13 @@ m3_screw_len      = 16.0;   // 3× M3×16 mm SS button-head screws (retain plane
 m3_pilot_d        = 2.65;   // Self-tapping PETG pilot bore in monolith_cap hub
 m3_cbore_d        = 6.2;    // Recessed pocket for Ø5.7 mm M3 button-head
 m3_cbore_h        = 2.0;    // Sinks 1.65 mm head 0.35 mm flush below flange bottom!
-planet_bore_d     = 3.25;   // Smooth PETG running fit on M3 shaft & Ø3 Sun dowel
+planet_bore_d     = 3.35;   // Smooth PETG running fit (prints ~3.20 mm vs 2.98 M3/3.00 pin!)
 sun_bore_depth    = 6.75;   // Blind bore from top of Sun (stops at Z_asm = 8.2 mm!)
 
 cap_hub_bot_z     = 15.9;   // 1.1 mm running clearance above gear_top_z (14.8)!
 cap_head_h        = 9.0;    // Exposed rotating knurl band (Z_asm = 23.2..32.2)
 cap_shadow_gap    = 0.8;    // Crisp floating reveal line above monolith_body
-cap_shoulder_od   = 53.0;   // Seats ONLY on 6810 inner steel race (clears 2RS!)
+cap_shoulder_od   = 52.4;   // Guaranteed steel-only contact on 6810 inner race (clears 2RS!)
 cap_hub_h         = 6.5;    // Z_asm = 15.9..22.4 inside 6810 inner race
 cap_knurl_count   = 120;    // Fine Leica lens-style vertical micro-knurling
 cap_knurl_d       = 1.15;   // Cutter dia (~0.45 mm crisp flute depth)
@@ -127,9 +127,9 @@ dot_h             = 0.8;
 dot_r             = 31.0;
 
 // --- 5. 17-Needle Uniform Cut Schedule (ALL 17 = 29.8 mm Identical!) ---------
-needle_bore_d     = 0.55;   // Tuned for 0.35 mm wire on 0.4 mm nozzle
-needle_funnel_d   = 1.15;   // Bottom entry funnel for 5-second needle swap
-needle_funnel_h   = 0.9;
+needle_bore_d     = 0.55;   // Tuned for 0.35 mm wire on 0.4 mm nozzle (verify on coupon!)
+needle_funnel_d   = 1.00;   // Bottom entry funnel (zero bottom-chamfer clipping!)
+needle_funnel_h   = 0.8;
 sock_depth        = 3.2;    // 0.4 mm solid barrier below Sun dowel floor (Z=8.2)!
 needle_deep_drop  = basket_depth - needle_floor_gap; // 22.0 mm below rim
 
@@ -290,9 +290,10 @@ module monolith_body(only_feet_ring = false) {
                                      flank_offset = xy_gear_offset,
                                      tip_relief = gear_tip_relief,
                                      is_internal_space = true, steps = 10);
-            // 0.6 mm bottom tooth entry chamfer
+            // 0.45 mm × 45° tooth-tip lead-in chamfer (flat ledge supported by PLA interface!)
             translate([0, 0, gear_bot_local - 0.05])
-                cylinder(d1 = flange_chamb_id, d2 = rp_ring * 2 - 2.0 * gear_mod, h = 0.7);
+                cylinder(d1 = rp_ring * 2 - 2.0 * gear_mod + 1.2,
+                         d2 = rp_ring * 2 - 2.0 * gear_mod + 0.3, h = 0.50);
             // 6810-2RS outer race seat (ID Ø65.10 mm)
             translate([0, 0, brg_bot_local])
                 cylinder(d = main_brg_od, h = main_brg_h + 0.5);
@@ -311,9 +312,9 @@ module planet_13t() {
 
     difference() {
         union() {
-            cylinder(d1 = flange_od - 0.8, d2 = flange_od, h = 0.42);
-            translate([0, 0, 0.38])
-                cylinder(d = flange_od, h = flange_h - 0.38);
+            cylinder(d1 = flange_od - 0.5, d2 = flange_od, h = 0.28);
+            translate([0, 0, 0.24])
+                cylinder(d = flange_od, h = flange_h - 0.24);
             translate([0, 0, flange_h])
                 linear_extrude(height = gear_h, convexity = 10)
                     involute_gear_2d(gear_mod, z_planet, gear_pa,
@@ -351,9 +352,9 @@ module sun_11t_asm() {
     difference() {
         union() {
             // Solid Ø5.0 × 4.35 mm bottom needle flange (clears all 3 planets by 0.5 mm!)
-            cylinder(d1 = sun_flange_od - 0.5, d2 = sun_flange_od, h = 0.35, $fn = 40);
-            translate([0, 0, 0.30])
-                cylinder(d = sun_flange_od, h = sun_flange_h - 0.25, $fn = 40);
+            cylinder(d1 = sun_flange_od - 0.35, d2 = sun_flange_od, h = 0.25, $fn = 40);
+            translate([0, 0, 0.20])
+                cylinder(d = sun_flange_od, h = sun_flange_h - 0.15, $fn = 40);
             // 11T m=1.20 external involute teeth (cradled 0.15 mm above 3× planet flanges!)
             translate([0, 0, sun_flange_h])
                 linear_extrude(height = gear_h, convexity = 10)
@@ -481,7 +482,7 @@ module test_fit_coupon() {
         translate([38, 37, -0.5]) cylinder(d = main_brg_od, h = h + 1.0);
         for (i = [0 : 2])
             translate([84, 16 + i * 21, -0.5])
-                cylinder(d = 3.15 + i * 0.10, h = h + 1.0, $fn = 36);
+                cylinder(d = 3.25 + i * 0.10, h = h + 1.0, $fn = 36);
         for (i = [0 : 2])
             translate([98, 16 + i * 21, -0.5])
                 cylinder(d = 2.85 + i * 0.10, h = h + 1.0, $fn = 36);

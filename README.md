@@ -91,9 +91,9 @@ Three decisions shaped everything else.
 
 | Part | Qty | Size (mm) | Print orientation | Why |
 | :--- | :---: | :--- | :--- | :--- |
-| **01 Monolith body** | `1×` | `Ø82.0 × 32.9` | Right-side-up | Keeps the `37T` ring gear and `6810-2RS` outer seat concentric. Needs PLA zero-gap interface only under rim shelf & 3 ear notches. |
-| **02 Planet gear (`13T`)** | **`3×`** | `Ø22.8 × 10.2` | Right-side-up (`0.12 mm`) | Zero supports. Clean `m = 1.20` teeth, `Ø6.2×2.0 mm` recessed M3 counterbore, and **`5` bottom needle funnels @ `72°`**. |
-| **03 Sun gear (`11T`)** | `1×` | `Ø15.3 × 10.35` | **Upside-down** | `11T` gear sits flat on Textured PEI so the smaller `Ø5.0 mm` needle flange prints straight upward with zero supports. |
+| **01 Monolith body** | `1×` | `Ø82.0 × 32.9` | Right-side-up | Keeps the `37T` ring gear and `6810-2RS` outer seat concentric. Needs **PLA zero-gap interface** under ear notches (`Z=6.0`), rim shelf (`Z=10.5`), and **37T ring base (`Z=19.3`)**. |
+| **02 Planet gear (`13T`)** | **`3×`** | `Ø22.8 × 10.2` | Right-side-up (`0.12 mm`) | Zero supports. Clean `m = 1.20` teeth, `Ø6.2×2.0 mm` recessed M3 counterbore, and **`5` bottom needle funnels @ `72°`** (`Ø1.00 mm`, `0.20 mm` flat rim margin). |
+| **03 Sun gear (`11T`)** | `1×` | `Ø15.3 × 10.35` | **Upside-down (`0.12 mm`)** | `11T` gear sits flat on Textured PEI so the smaller `Ø5.0 mm` needle flange prints straight upward with zero supports (`0.12 mm` gives 3+ solid barrier layers!). |
 | **04 Monolith cap + dot** | `1×` | `Ø82.0 × 16.3` | **Hero face down** | Textures the top face seamlessly on PEI while fusing the flush `Ø4.2 mm` terracotta index dot as one AMS object. |
 | **05 Monolith dock** | `1×` | `Ø82.0 × 23.0` | Right-side-up | Zero supports. `16.0 mm` deep well clears `11.5 mm` needle overhang with `3` dust-drain vents. |
 
@@ -106,14 +106,16 @@ Three decisions shaped everything else.
 | :--- | :--- | :--- |
 | Basket rim bore | `Ø63.00 mm` | `+0.50 mm` slip over `Ø62.5 mm` IMS B62.52 rim |
 | PF barrel bore & ear slots | `Ø66.0 mm` · `44°` | Clears `~64 mm` barrel & `22 mm` ear chord (`+3.1°`) |
-| Magnet pockets (`8×` vertical flutes) | `Ø6.08 × 3.10 mm` | `0.10 mm` rim recess · `0.90 mm` roof · `0.96 mm` inner wall |
+| Magnet pockets (`8×` vertical flutes) | `Ø6.20 × 3.10 mm` (`BCD 60.9`) | Est. `~6.05 mm` smooth slide · `0.90 mm` roof · `0.95 mm` inner wall |
 | Planet chamber entry | `Ø52.80 mm` | Clears `Ø51.60 mm` planet sweep (`+0.60 mm/side`) |
+| `6810-2RS` bearing seats | `OD 65.10` · `ID 50.08` · `sh 52.4` | Light outer press · firm inner hub press · steel-only contact (clears `2RS` seal) |
 | Gear backlash & Sun-Planet mesh | `0.10 mm/flank` | `5.85 / 6.00 mm` (`97.5%`) axial overlap · `0` tooth collisions |
 | `3× M3×16` planet retention | `Ø6.2×2.0` c-bore · `Ø2.65` pilot | `0.35 mm` head recess · `6.70 mm` grip (`~13.4` turns) · `1.80 mm` headroom |
+| Running bores (`Sun` + `3× Planets`) | `Ø3.35 mm` | Est. `~3.20 mm` free spin vs `2.98 mm` M3 screw & `3.00 mm` dowel |
 | `11T` Sun cradle (no screw) | `+0.15 mm` axial gap | `4.65 mm` radial shelf on `3×` planet flanges |
 | Center dowel (`Ø3×16 mm` `h6`) | `Ø2.95` press · `6.75` blind bore | `0.20 mm` tip clearance · `0.40 mm` solid barrier above sockets |
 | Cap-to-Sun / Planet axial clearance | `Z_asm = 15.90 mm` | `0.95 mm` above Sun · `1.10 mm` above planets |
-| Planet needle spacing (`5× @ 72°`) | `r = 10.45 mm` | `12.29 mm` pitch (`11.14 mm` web between funnels) |
+| Planet needle spacing (`5× @ 72°`) | `r = 10.45 mm` | `12.29 mm` pitch (`11.14 mm` web) · `0.20 mm` flat rim outside funnel |
 | Mesh watertightness | `8/8` STLs | `open = 0` · `non_manifold = 0` · `zmin = 0.000` · `9/9` 3D sweeps clear |
 
 </details>
@@ -126,12 +128,12 @@ Three decisions shaped everything else.
 | Qty | Item | Spec | Copy-Paste Search | Est. Cost |
 | :---: | :--- | :--- | :--- | ---: |
 | `1` | Main bearing | `6810-2RS` (`50×65×7 mm`) · light press | `6810-2RS bearing 50x65x7mm` | ~$8–$14 |
-| `3` | Button-head screws | `M3 × 16 mm` SS ISO 7380 · retains `3×` planets | `M3 x 16mm stainless button head socket cap screws` | ~$6–$8 |
+| `3` | Button-head screws | **`M3 × 16 mm` ISO 7380** (`2.0 mm` hex — *NOT tall DIN 912 socket head!*) | `M3 x 16mm stainless button head socket cap screws` | ~$6–$8 |
 | `1` | Dowel pin | `Ø3 × 16 mm` (`h6`) SS · center Sun axle | `3mm x 16mm stainless steel dowel pins` | ~$7–$9 |
 | `8` | Disc magnets | `Ø6 × 3 mm` N52 · vertical flutes + CA glue | `6x3mm N52 neodymium disc magnets` | ~$8–$12 |
 | `17` | WDT wire | `0.35 × 29.8 mm` · **all 17 identical cuts** | `0.35mm espresso WDT replacement needles 40mm` | ~$6–$10 |
 
-Also on hand: **thin CA glue** (mandatory for the `8×` magnets), optional food-safe silicone grease for the four `Ø3.25 mm` bores, and optional clear nail polish or PTFE tape on the M3 threads. *(Avoid direct liquid anaerobic Loctite on printed plastics.)*
+Also on hand: **thin/gel CA glue** (mandatory for the `8×` magnets — measure real magnet thickness with calipers first and seat `0.10 mm` recessed if discs run `2.7–2.9 mm`), optional food-safe silicone grease for the four `Ø3.35 mm` bores, optional `0.4 mm` nozzle needle to clear tiny bore seams, and optional clear nail polish or PTFE tape on the M3 threads. *(Avoid direct liquid anaerobic Loctite on printed plastics. Cut WDT wire from the crimped/blunt end so the factory rounded tip faces down into the basket; wear eye protection.)*
 
 </details>
 
@@ -144,11 +146,11 @@ Also on hand: **thin CA glue** (mandatory for the `8×` magnets), optional food-
   <br><sub>Fig. 7 — Complete printed and OTS hardware layout before bottom-up assembly. Note the pentagon 5-hole needle pattern on the inverted `planet_13t` gear and empty magnet flutes.</sub>
 </p>
 
-1. **Seat the magnets.** Slide `8× Ø6×3 mm` N52 discs straight up the `8` vertical flutes inside `monolith_body` with **one drop of thin CA glue** behind each magnet. Confirm they sit `0.10 mm` recessed above the steel rim face and wipe away excess glue.
+1. **Seat the magnets.** Slide `8× Ø6×3 mm` N52 discs straight up the `8` vertical flutes inside `monolith_body` with **one drop of CA glue** behind each magnet. Confirm they sit `0.10 mm` recessed above the steel rim face and wipe away excess glue.
 2. **Press the bearing.** Light-press the `6810-2RS` bearing evenly into the top seat of `monolith_body`.
-3. **Fit the crown & center pin.** Press the single `Ø3×16 mm` dowel pin into the **center** `Ø2.95 mm` blind bore of `monolith_cap`, then press the `Ø50 mm` cap hub into the inner steel race of the `6810-2RS`.
-4. **Load the planetary train (upside down).** Flip the housing over. Lightly grease the four `Ø3.25 mm` running bores. Drop `sun_11t` onto the center dowel (`11T` teeth facing into the ring cavity), then slide all **`3×` identical `planet_13t`** gears straight down through the `Ø52.8 mm` chamber onto the `120°` mesh positions so their lower flanges cradle the `11T` Sun teeth.
-5. **Fasten & add needles.** Install `3× M3×16 mm` button-head screws from underneath: snug gently until a planet starts to drag, then **back off `½ turn` (`~0.25–0.30 mm` spin play)**. Spin the crown to confirm smooth `4.36×` Sun whirl, then press all **`17× 29.8 mm`** needles into the bottom funnels (`5×`/planet @ `72°` + `2×` Sun).
+3. **Fit the crown & center pin.** Press the single `Ø3×16 mm` dowel pin into the **center** `Ø2.95 mm` blind bore of `monolith_cap`, then press the `Ø50.08 mm` cap hub into the inner steel race of the `6810-2RS`.
+4. **Load the planetary train (upside down).** Flip the housing over. Lightly grease the four `Ø3.35 mm` running bores. Drop `sun_11t` onto the center dowel (`11T` teeth facing into the ring cavity), then slide all **`3×` identical `planet_13t`** gears straight down through the `Ø52.8 mm` chamber onto the `120°` mesh positions so their lower flanges cradle the `11T` Sun teeth.
+5. **Fasten & add needles.** Install `3× M3×16 mm` **ISO 7380 button-head** screws from underneath: snug gently until a planet starts to drag, then **back off `½ turn` (`~0.25–0.30 mm` spin play)**. Spin the crown to confirm smooth `4.36×` Sun whirl, then press all **`17× 29.8 mm`** needles into the bottom funnels (`5×`/planet @ `72°` + `2×` Sun; add a speck of CA only if a needle slips loosely).
 
 *All 17 needles remain pull-out replaceable from underneath without disassembling the gearbox.*
 
@@ -161,10 +163,10 @@ Start with the two calibration prints (`~27 min` total in PLA) before printing t
 | Setting | Value |
 | :--- | :--- |
 | Nozzle / bed | `0.4 mm` hardened steel · Textured PEI |
-| Layer height | `0.12 mm` (`planet_13t`, `sun_11t`) · `0.16 mm` (`body`, `cap`, `dock`) |
+| Layer height | `0.12 mm` (`planet_13t`, **`sun_11t`**) · `0.16 mm` (`body`, `cap`, `dock`) |
 | Walls | `Arachne`, `4` loops · `5` top / `5` bottom |
 | Infill | `20%` gyroid (`100%` concentric on gear teeth naturally via `4` walls) |
-| Supports | Off everywhere · **PLA zero-gap support interface** only under `monolith_body` rim shelf & 3 ear notches |
+| Supports | Off everywhere except **PLA zero-gap support interface** inside `monolith_body` under **all 3 ledges**: ear notches (`Z=6.0`), rim shelf (`Z=10.5`), and `37T` ring gear base (`Z=19.3`) |
 | Filament | Dry matte obsidian PETG + terracotta/bronze PETG accent |
 
 <details>
@@ -174,14 +176,14 @@ Start with the two calibration prints (`~27 min` total in PLA) before printing t
 
 | Part | Qty | Volume | Triangles | File |
 | :--- | :---: | ---: | ---: | :--- |
-| 01 Monolith body (`37T` ring) | `1×` | `82.29 cm³` | `9,044` | [`monolith_body.stl`](stl/monolith_body.stl) |
+| 01 Monolith body (`37T` ring) | `1×` | `82.28 cm³` | `8,796` | [`monolith_body.stl`](stl/monolith_body.stl) |
 | 02 Planet gear (`13T`, `5× @ 72°`) | `3×` | `2.62 cm³` ea | `3,968` | [`planet_13t.stl`](stl/planet_13t.stl) |
 | 03 Sun gear (`11T`, print inverted) | `1×` | `0.76 cm³` | `2,156` | [`sun_11t.stl`](stl/sun_11t.stl) |
 | 04 Monolith cap (`120` knurls) | `1×` | `61.45 cm³` | `7,052` | [`monolith_cap.stl`](stl/monolith_cap.stl) |
 | 04b AMS flush terracotta dot | `1×` | `0.01 cm³` | `124` | [`monolith_cap_dot.stl`](stl/monolith_cap_dot.stl) |
 | 05 Monolith storage dock | `1×` | `66.55 cm³` | `3,048` | [`monolith_dock.stl`](stl/monolith_dock.stl) |
-| Calibration: PF 3-ear fit ring | `1×` | — | `2,388` | [`test_feet_ring.stl`](stl/test_feet_ring.stl) |
-| Calibration: bearing/dowel/M3/needle strip | `1×` | — | `2,388` | [`test_fit_coupon.stl`](stl/test_fit_coupon.stl) |
+| Calibration: PF 3-ear fit ring | `1×` | `24.49 cm³` | `2,388` | [`test_feet_ring.stl`](stl/test_feet_ring.stl) |
+| Calibration: bearing/dowel/M3/needle strip | `1×` | `53.77 cm³` | `2,388` | [`test_fit_coupon.stl`](stl/test_fit_coupon.stl) |
 
 </details>
 
