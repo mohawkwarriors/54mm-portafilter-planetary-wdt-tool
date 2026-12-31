@@ -27,7 +27,7 @@ True `37T / 13T / 11T` epicyclic gearbox, **`99.5%` coverage in 4 turns** (`99.8
 | **Assembly** | Bottom-up captive: `8×` N52 magnets (CA) · `3× M3×16` screws · `1×` dowel |
 | **Supports** | None on gears, cap & dock · PLA zero-gap interface only under rim shelf |
 | **Printer** | Bambu Lab P2S + AMS 2 Pro · `0.4 mm` hardened steel nozzle · Textured PEI |
-| **Files** | Native B-Rep **STEP + STL** · [`plates/`](plates/) · [`parts/`](parts/) · [`cad/`](cad/) |
+| **Files** | [`BOM.md`](BOM.md) · [`plates/`](plates/) · [`parts/`](parts/) · [`cad/`](cad/) (B-Rep **STEP + STL**) |
 
 ---
 
@@ -121,19 +121,19 @@ Three decisions shaped everything else.
 </details>
 
 <details>
-<summary><b>Off-the-shelf hardware BOM (Amazon)</b></summary>
+<summary><b>Off-the-shelf hardware BOM (Amazon) — full checklist in <code>BOM.md</code></b></summary>
 
 <br>
 
-| Qty | Item | Spec | Copy-Paste Search | Est. Cost |
+| Qty | Item | Spec | Amazon Link | Est. Cost |
 | :---: | :--- | :--- | :--- | ---: |
-| `1` | Main bearing | `6810-2RS` (`50×65×7 mm`) · light press | `6810-2RS bearing 50x65x7mm` | ~$8–$14 |
-| `3` | Button-head screws | **`M3 × 16 mm` ISO 7380** (`2.0 mm` hex — *NOT tall DIN 912 socket head!*) | `M3 x 16mm stainless button head socket cap screws` | ~$6–$8 |
-| `1` | Dowel pin | `Ø3 × 16 mm` (`h6`) SS · center Sun axle | `3mm x 16mm stainless steel dowel pins` | ~$7–$9 |
-| `8` | Disc magnets | `Ø6 × 3 mm` N52 · vertical flutes + CA glue | `6x3mm N52 neodymium disc magnets` | ~$8–$12 |
-| `17` | WDT wire | `0.35 × 29.8 mm` · **all 17 identical cuts** | `0.35mm espresso WDT replacement needles 40mm` | ~$6–$10 |
+| `1` | Main bearing | `6810-2RS` (`50×65×7 mm`) · rubber-sealed, light press | [Search Amazon →](https://www.amazon.com/s?k=6810-2RS+bearing+50x65x7mm) | ~$8–$14 |
+| `3` | Button-head screws | **`M3 × 16 mm` ISO 7380** (`2.0 mm` hex — *NOT tall DIN 912 socket head!*) | [Search Amazon →](https://www.amazon.com/s?k=M3+x+16mm+ISO+7380+button+head+socket+cap+screws+stainless+steel) | ~$6–$8 |
+| `1` | Dowel pin | `Ø3 × 16 mm` (`h6`) 304 SS · center Sun axle | [Search Amazon →](https://www.amazon.com/s?k=3mm+x+16mm+304+stainless+steel+dowel+pins) | ~$7–$9 |
+| `8` | Disc magnets | `Ø6 × 3 mm` N52 · vertical flutes + CA glue | [Search Amazon →](https://www.amazon.com/s?k=6x3mm+N52+neodymium+disc+magnets) | ~$8–$12 |
+| `17` | WDT wire | `0.35 × 29.8 mm` · **all 17 identical cuts** (buy `20+` pack) | [Search Amazon →](https://www.amazon.com/s?k=0.35mm+espresso+WDT+replacement+needles+40mm) | ~$6–$10 |
 
-Also on hand: **thin/gel CA glue** (mandatory for the `8×` magnets — measure real magnet thickness with calipers first and seat `0.10 mm` recessed if discs run `2.7–2.9 mm`), optional food-safe silicone grease for the four `Ø3.35 mm` bores, optional `0.4 mm` nozzle needle to clear tiny bore seams, and optional clear nail polish or PTFE tape on the M3 threads. *(Avoid direct liquid anaerobic Loctite on printed plastics. Cut WDT wire from the crimped/blunt end so the factory rounded tip faces down into the basket; wear eye protection.)*
+Also on hand: [CA super glue gel](https://www.amazon.com/s?k=Gorilla+Super+Glue+Gel+20g) (mandatory for the `8×` magnets — measure real magnet thickness with calipers first and seat `0.10 mm` recessed if discs run `2.7–2.9 mm`), optional [food-safe silicone grease (`Super Lube 93003`)](https://www.amazon.com/s?k=Super+Lube+93003+food+grade+silicone+grease) for the four `Ø3.35 mm` bores, optional `0.4 mm` nozzle needle to clear tiny bore seams, and optional [PTFE tape](https://www.amazon.com/s?k=PTFE+thread+seal+tape) or clear nail polish on the M3 threads. See [`BOM.md`](BOM.md) for the complete bill of materials including filament, tools, and printed part volumes. *(Avoid direct liquid anaerobic Loctite on printed plastics. Cut WDT wire from the crimped/blunt end so the factory rounded tip faces down into the basket; wear eye protection.)*
 
 </details>
 
@@ -210,6 +210,7 @@ blender --background --python scripts/render_blender.py -- all
 
 ```text
 54mm-portafilter-planetary-wdt-tool/
+├── BOM.md                            complete bill of materials w/ Amazon links & filament usage
 ├── cad/                              modular CadQuery source (1 script/part + build_all.py)
 ├── parts/                            8 individual B-Rep STEP + STL parts
 ├── plates/                           Bambu P2S full build + calibration plates (STEP + STL)
