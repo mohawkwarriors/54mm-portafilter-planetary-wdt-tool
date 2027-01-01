@@ -50,8 +50,9 @@ MAG_BCD          = 60.9
 MAG_PHASE_DEG    = 4.0
 CUT_NEEDLE_MM    = 29.8
 NEEDLE_DROP      = 22.0
-PLANET_NEEDLES   = [(10.45, i * 72.0) for i in range(5)]
-SUN_NEEDLES      = [(0.55, 0.0), (1.65, 180.0)]
+PLANET_NEEDLES   = [(10.45, i * 120.0) for i in range(3)]
+SUN_NEEDLES      = [(1.00, 0.0)]
+PLANET_CLOCK_TEETH = (0, 3, 6)  # +0 / +3 / +6 teeth CCW (360/13 deg per tooth)
 
 # Allow passing scene selector after "--"
 argv = sys.argv
@@ -678,11 +679,11 @@ def render_exploded():
         a = math.radians(k * 120.0)
         add_m3_button_head(f"m3_{k}", pal, (ORBIT_R * math.cos(a), ORBIT_R * math.sin(a), 2.0))
 
-    # 3× 13T planets + 11T Sun + all 17× 29.8 mm needles (needle tips +25.4, gear top +62.35)
+    # 3× 13T planets + 11T Sun + all 10× 29.8 mm needles (needle tips +25.4, gear top +62.35)
     z_g = 52.0
     for k in range(3):
         ca = k * 120.0
-        rp = (1.0 - Z_RING / Z_PLANET) * ca
+        rp = (1.0 - Z_RING / Z_PLANET) * ca + PLANET_CLOCK_TEETH[k] * (360.0 / Z_PLANET)
         px = ORBIT_R * math.cos(math.radians(ca))
         py = ORBIT_R * math.sin(math.radians(ca))
         import_cad_stl("02_planet_13t.stl", f"planet_{k}", pal["planet"], (px, py, z_g), (0, 0, rp))
@@ -731,7 +732,7 @@ def render_assembly():
     import_cad_stl("04_monolith_cap.stl", "cap_inv", pal["obsidian"], (0, 34, 0.0), (0, 0, 20))
     add_dowel("cap_dowel", pal, (0, 34, 16.3 - DOWEL_BORE_DEPTH))
 
-    # 1× Sun 11T (terracotta) + 3× Planet 13T (1 flipped showing EXACT 5 pentagon funnels + M3 cbore!)
+    # 1× Sun 11T (terracotta, 1 center funnel) + 3× Planet 13T (1 flipped showing EXACT 3 funnels @ 120° + M3 cbore!)
     import_cad_stl("03_sun_11t.stl", "kit_sun", pal["sun"], (-14, -42, 0.0), (0, 0, 18))
     import_cad_stl("02_planet_13t.stl", "kit_p0", pal["planet"], (14, -26, 0.0), (0, 0, 10))
     import_cad_stl("02_planet_13t.stl", "kit_p1", pal["planet"], (44, -26, 0.0), (0, 0, -18))
@@ -741,10 +742,10 @@ def render_assembly():
     for i in range(3):
         add_m3_button_head(f"kit_m3_{i}", pal, (54 + i * 9.0, 30, 2.85), (90, 0, 0))
 
-    # Brushed steel parts dish holding ALL 17× uniform 29.8 mm needles cleanly!
+    # Brushed steel parts dish holding ALL 10× uniform 29.8 mm needles cleanly!
     add_steel_dish(pal, (108, 34, 0.0))
-    for i in range(17):
-        off = (i - 8) * 1.45
+    for i in range(10):
+        off = (i - 4.5) * 2.15
         make_cyl(f"kit_n_{i}", 0.175, CUT_NEEDLE_MM, pal["steel"],
                  (108 + off * 0.85, 34 - 14.5 + off * 0.15, 2.2), rot_deg=(-88, 0, 8), segs=12, bevel_mm=0.0)
 

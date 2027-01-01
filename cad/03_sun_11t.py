@@ -48,7 +48,7 @@ def build(print_orientation: bool = True) -> cq.Workplane:
         cq.Solid.makeCone(PLANET_BORE_D / 2.0, (PLANET_BORE_D + 0.8) / 2.0, 0.50, cq.Vector(0, 0, h_total - 0.40))
     )
 
-    # 2× bottom-loaded vertical center needles (C-1 @ 0.55, C-2 @ 1.65)
+    # 1× bottom-loaded vertical center needle (C-1 @ 1.00 mm, sweeps dead center!)
     for sr, sa in SUN_NEEDLES:
         a = math.radians(sa)
         sock = bottom_needle_socket().translate(cq.Vector(sr * math.cos(a), sr * math.sin(a), 0))

@@ -14,11 +14,11 @@ Complete sourcing, filament, printed-part, and tool checklist for building the *
 | 2 | **`3`** | **Planet Retention Screws** | **`M3 × 16 mm` ISO 7380** stainless button-head socket cap (`M3-0.50`, `2.0 mm` hex) | **Button-head ONLY** (`1.65 mm` tall, `Ø5.7 mm` max head) — **NOT** tall DIN 912 socket head (`3.0 mm`)! | ~$6–$8 | [Search Amazon →](https://www.amazon.com/s?k=M3+x+16mm+ISO+7380+button+head+socket+cap+screws+stainless+steel) |
 | 3 | **`1`** | **Center Sun Axle Pin** | `Ø3 × 16 mm` (`h6`) 304 stainless steel dowel pin | True **metric `3.0 mm`** (NOT imperial `1/8"` = `3.175 mm`); length `16 mm` | ~$7–$9 | [Search Amazon →](https://www.amazon.com/s?k=3mm+x+16mm+304+stainless+steel+dowel+pins) |
 | 4 | **`8`** | **Rim Magnets** | `Ø6 × 3 mm` **N52** neodymium disc magnets (Ni-Cu-Ni) | Confirm **N52 grade** (not N35) and **actual caliper thickness** (`2.7–3.0 mm`) before gluing | ~$8–$12 | [Search Amazon →](https://www.amazon.com/s?k=6x3mm+N52+neodymium+disc+magnets) |
-| 5 | **`17`** | **WDT Wire Needles** | `0.35 mm × 40 mm` 304 SS espresso WDT replacement needles (cut to `29.8 mm`) | Buy a **20-pack or more** (`17` used + spares); **rounded factory tip** on one end; `0.35 mm` dia | ~$6–$10 | [Search Amazon →](https://www.amazon.com/s?k=0.35mm+espresso+WDT+replacement+needles+40mm) |
+| 5 | **`10`** | **WDT Wire Needles** | `0.35 mm × 40 mm` 304 SS espresso WDT replacement needles (cut to `29.8 mm`) | Standard **`10`-pack** covers a full build (`10` used — buy `20` for spares); **rounded factory tip** on one end; `0.35 mm` dia | ~$5–$9 | [Search Amazon →](https://www.amazon.com/s?k=0.35mm+espresso+WDT+replacement+needles+40mm) |
 
-**Hardware Subtotal (pack prices):** **~$35–$53** *(each pack yields multiple spare screws, pins, magnets, and needles — per-build hardware value is roughly ~$10–$14).*
+**Hardware Subtotal (pack prices):** **~$34–$52** *(each pack yields multiple spare screws, pins, and magnets — per-build hardware value is roughly ~$10–$14).*
 
-> **Alternative needles (same diameter):** If `40 mm` WDT refill packs are low stock, `0.35 mm` 304 stainless acupuncture needles or `0.35 mm` nozzle cleaning needles work if long enough to yield a `29.8 mm` straight segment. Always wear eye protection when clipping spring wire.
+> **Alternative needles & cutter warning:** If `40 mm` WDT refill packs are low stock, `0.35 mm` 304 stainless acupuncture needles or `0.35 mm` nozzle cleaning needles work if long enough to yield a `29.8 mm` straight segment. **Hardened spring wire will notch soft electronic flush cutters** — use a hardened cable cutter or cheap dedicated sacrificial cutter, wear eye protection, and safely dispose of sharp offcuts.
 
 ---
 
@@ -29,7 +29,7 @@ Complete sourcing, filament, printed-part, and tool checklist for building the *
 | **Required** | **CA Super Glue Gel** | Thick/gel cyanoacrylate (e.g., Gorilla Super Glue Gel `20 g`) | Permanently retains all **`8×` N52 discs** in vertical flutes (seat `0.10 mm` recessed); optional speck on loose needles | ~$5–$7 | [Search Amazon →](https://www.amazon.com/s?k=Gorilla+Super+Glue+Gel+20g) |
 | Optional | **Food-Safe Silicone Grease** | NSF H1 silicone O-ring grease (e.g., Super Lube `93003` `3 oz`) | Tiny film inside the four `Ø3.35 mm` running bores (`3×` planets + `1×` Sun) for silky spin | ~$8–$12 | [Search Amazon →](https://www.amazon.com/s?k=Super+Lube+93003+food+grade+silicone+grease) |
 | Optional | **PTFE Tape / Thread Retainer** | Standard plumber's PTFE tape (or clear nail polish) | Gentle friction on `M3×16` threads inside PETG after backing off `½ turn` — **avoid direct liquid Loctite on PETG** | ~$2–$4 | [Search Amazon →](https://www.amazon.com/s?k=PTFE+thread+seal+tape) |
-| Optional | **Flush Wire Cutters** | Micro flush cutters (hardened steel jaws) | Cleanly clips all `17` needles to `29.8 mm` from the **blunt/crimped end** | ~$7–$12 | [Search Amazon →](https://www.amazon.com/s?k=micro+flush+wire+cutters+hardened) |
+| Optional | **Flush Wire Cutters** | Hardened cable cutter or dedicated sacrificial cutter | Cleanly clips all `10` stainless needles to `29.8 mm` from the **blunt/crimped end** | ~$7–$12 | [Search Amazon →](https://www.amazon.com/s?k=hardened+cable+cutters+micro+wire) |
 
 ---
 
@@ -52,8 +52,8 @@ Estimated printed mass assumes `0.4 mm` hardened steel nozzle, `Arachne`, `4` wa
 | Part ID | Name | Qty | CAD Envelope (mm) | Solid Vol. (`cm³`) | Orientation | Supports | Files |
 | :---: | :--- | :---: | :--- | ---: | :--- | :--- | :--- |
 | `01` | Monolith body (`37T` ring) | `1` | `Ø82.0 × 32.9` | `82.36` | Right-side-up (`0.16 mm`) | **PLA zero-gap** under ledges `Z=6.0`, `10.5`, `19.3` | [STEP](parts/01_monolith_body.step) · [STL](parts/01_monolith_body.stl) |
-| `02` | Planet gear (`13T`, `5× @ 72°`) | **`3`** | `Ø22.8 × 10.2` | `2.62` ea | Right-side-up (`0.12 mm`) | None | [STEP](parts/02_planet_13t.step) · [STL](parts/02_planet_13t.stl) |
-| `03` | Sun gear (`11T`, `4.36×`) | `1` | `Ø15.3 × 10.35` | `0.76` | **Upside-down (`0.12 mm`)** | None | [STEP](parts/03_sun_11t.step) · [STL](parts/03_sun_11t.stl) |
+| `02` | Planet gear (`13T`, `3× @ 120°`) | **`3`** | `Ø22.8 × 10.2` | `2.62` ea | Right-side-up (`0.12 mm`, random seam) | None | [STEP](parts/02_planet_13t.step) · [STL](parts/02_planet_13t.stl) |
+| `03` | Sun gear (`11T`, `4.36×`) | `1` | `Ø15.3 × 10.35` | `0.76` | **Upside-down (`0.12 mm`, random seam)** | None | [STEP](parts/03_sun_11t.step) · [STL](parts/03_sun_11t.stl) |
 | `04` | Monolith cap (`120` flutes) | `1` | `Ø82.0 × 16.3` | `61.48` | **Hero face down (`0.16 mm`)** | None | [STEP](parts/04_monolith_cap.step) · [STL](parts/04_monolith_cap.stl) |
 | `04b` | Flush AMS index dot | `1` | `Ø4.1 × 0.8` | `0.01` | Merged w/ `04` (face down) | None | [STEP](parts/04b_monolith_cap_dot.step) · [STL](parts/04b_monolith_cap_dot.stl) |
 | `05` | Monolith storage dock | `1` | `Ø82.0 × 23.0` | `66.57` | Right-side-up (`0.16 mm`) | None | [STEP](parts/05_monolith_dock.step) · [STL](parts/05_monolith_dock.stl) |
@@ -68,14 +68,14 @@ Estimated printed mass assumes `0.4 mm` hardened steel nozzle, `Arachne`, `4` wa
 
 ## 5. Needle Cut Schedule (Single Uniform Length)
 
-All **`17`** needles share **one identical cut length** so you can batch-cut with a simple tape stop on a ruler:
+All **`10`** needles share **one identical cut length** so you can batch-cut with a simple tape stop on a ruler:
 
 | Carrier | Layout | Needles / Gear | Cut Length | Seated Depth | Protrusion Below Basket Rim |
 | :--- | :--- | :---: | ---: | ---: | ---: |
-| `3×` Planet `13T` (`02`) | `5× @ 72°`, `r = 10.45 mm` | `5` (`15` total) | **`29.8 mm`** | `3.2 mm` | `22.0 mm` (`2.0 mm` above floor) |
-| `1×` Sun `11T` (`03`) | `r = 0.55 mm` (`0°`), `r = 1.65 mm` (`180°`) | `2` (`2` total) | **`29.8 mm`** | `3.2 mm` | `22.0 mm` (`2.0 mm` above floor) |
+| `3×` Planet `13T` (`02`) | `3× @ 120°`, `r = 10.45 mm` | `3` (`9` total) | **`29.8 mm`** | `3.2 mm` | `22.0 mm` (`2.0 mm` above floor) |
+| `1×` Sun `11T` (`03`) | `r = 1.00 mm` (`0°`) — sweeps dead center | `1` (`1` total) | **`29.8 mm`** | `3.2 mm` | `22.0 mm` (`2.0 mm` above floor) |
 
-*Clip from the **blunt/crimped end** so the factory-rounded tip faces down into the espresso puck.*
+*Clip from the **blunt/crimped end** so the factory-rounded tip faces down into the espresso puck. **Optional dual-depth tweak (zero CAD change):** trim 2–3 needles to `~25–26 mm` (`17–18 mm` drop) in the exact same sockets to gently rake the upper bed. If any socket prints slightly loose, add a subtle **`~2°` kink** in the top `3 mm` of wire for glue-free, pull-out-replaceable friction lock.*
 
 ---
 

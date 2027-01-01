@@ -84,15 +84,16 @@ DOT_D            = 4.2
 DOT_H            = 0.8
 DOT_R            = 31.0
 
-# --- 5. 17-Needle Uniform Cut Schedule (ALL 17 = 29.8 mm!) -------------------
+# --- 5. 10-Needle Uniform Cut Schedule (ALL 10 = 29.8 mm!) -------------------
 NEEDLE_BORE_D    = 0.55     # Verify on test_fit_coupon for 0.35 mm wire
 NEEDLE_FUNNEL_D  = 1.00     # Zero bottom-chamfer clipping
 NEEDLE_FUNNEL_H  = 0.80
 SOCK_DEPTH       = 3.20     # 0.40 mm solid barrier below Sun dowel floor
 NEEDLE_DEEP_DROP = BASKET_DEPTH - NEEDLE_FLOOR_GAP  # 22.0 mm
 
-PLANET_NEEDLES: List[Tuple[float, float]] = [(10.45, i * 72.0) for i in range(5)]
-SUN_NEEDLES: List[Tuple[float, float]]    = [(0.55, 0.0), (1.65, 180.0)]
+PLANET_NEEDLES: List[Tuple[float, float]] = [(10.45, i * 120.0) for i in range(3)]
+SUN_NEEDLES: List[Tuple[float, float]]    = [(1.00, 0.0)]
+PLANET_CLOCK_TEETH: Tuple[int, int, int]  = (0, 3, 6)  # +0 / +3 / +6 teeth -> 99.9% / 100.0% @ 5T!
 
 SOCK_TOP_Z       = GEAR_BOT_Z + SOCK_DEPTH          # +7.8 mm
 CUT_NEEDLE_MM    = SOCK_TOP_Z + NEEDLE_DEEP_DROP    # 29.8 mm

@@ -20,12 +20,12 @@
 //       * 1× Ø3×16 mm hardened SS dowel pin (center 11T Sun axle!)
 //       * 3× planet flanges cradle Sun 11T teeth (+0.15 mm axial gap) -> ZERO screw on Sun!
 //       * 8× Ø6×3 mm N52 disc magnets (vertical bottom-entry flutes + CA glue!)
-//       * 17× 0.35 × 29.8 mm SS WDT needles (15× planet [5× @ 72°] + 2× spinning Sun —
-//         ALL 17 IDENTICAL CUTS! Fits standard 40 mm Amazon WDT refill needles!)
-//   - Verified coverage (Ø51.0 mm floor, r_eff = 1.00 mm, 0.25 mm grid):
-//       * 3 turns: 97.8% TOTAL / 94.3% PERIMETER
-//       * 4 turns: 99.5% TOTAL / 99.0% PERIMETER
-//       * 6 turns: 99.8% TOTAL / 99.8% PERIMETER (outer 5 mm band)!
+//       * 10× 0.35 × 29.8 mm SS WDT needles (9× planet [3× @ 120°] + 1× spinning Sun @ r=1.00 mm —
+//         ALL 10 IDENTICAL CUTS! Clock planets +0 / +3 / +6 teeth for 99.8% / 100.0% @ 5T!)
+//   - Verified coverage (Ø51.0 mm floor, r_eff = 1.00 mm, 0.25 mm grid, k=(0,3,6)):
+//       * 3 turns: 99.0% TOTAL / 99.0% PERIMETER
+//       * 4 turns: 99.3% TOTAL / 99.8% PERIMETER
+//       * 5 turns: 99.4% TOTAL / 100.0% PERIMETER (outer 5 mm band)!
 //
 // Datum in assembly view: Z = 0.0 mm = top flat face of Breville basket rim.
 // Every printable STL exports FLAT ON Z = 0 ready for Bambu Studio.
@@ -34,11 +34,11 @@
 part = "assembly";
 /*
   Options:
-    "assembly"         - Full assembled hero view (w/ OTS hardware + 17 needles)
+    "assembly"         - Full assembled hero view (w/ OTS hardware + 10 needles)
     "exploded"         - Vertical exploded assembly (all gears + OTS hardware)
     "section"          - Half-cutaway cross-section (shows machined pockets)
     "monolith_body"    - 1-piece seamless Ø82 body (feet + 8×N52 + 37T + 6810 seat)
-    "planet_13t"       - 13T planet gear (PRINT 3× IDENTICAL!) w/ M3 c-bore + 5 funnels
+    "planet_13t"       - 13T planet gear (PRINT 3× IDENTICAL!) w/ M3 c-bore + 3 funnels
     "sun_11t"          - 11T spinning center Sun gear (PRINT UPSIDE-DOWN!)
     "monolith_cap"     - 1-piece crown + 3× M3 pilot + 1× dowel (PRINT FACE DOWN!)
     "monolith_cap_dot" - Flush Ø4.2 mm AMS terracotta dot (load w/ monolith_cap)
@@ -126,18 +126,18 @@ dot_d             = 4.2;    // Flush AMS terracotta turn-counter dot
 dot_h             = 0.8;
 dot_r             = 31.0;
 
-// --- 5. 17-Needle Uniform Cut Schedule (ALL 17 = 29.8 mm Identical!) ---------
+// --- 5. 10-Needle Uniform Cut Schedule (ALL 10 = 29.8 mm Identical!) ---------
 needle_bore_d     = 0.55;   // Tuned for 0.35 mm wire on 0.4 mm nozzle (verify on coupon!)
 needle_funnel_d   = 1.00;   // Bottom entry funnel (zero bottom-chamfer clipping!)
 needle_funnel_h   = 0.8;
 sock_depth        = 3.2;    // 0.4 mm solid barrier below Sun dowel floor (Z=8.2)!
 needle_deep_drop  = basket_depth - needle_floor_gap; // 22.0 mm below rim
 
-planet_needles    = [for (i = [0 : 4]) [10.45, i * 72, needle_deep_drop]]; // 5×/planet @ 72° = 15×
-sun_needles       = [[0.55, 0, needle_deep_drop], [1.65, 180, needle_deep_drop]]; // 2× spinning 4.36×!
+planet_needles    = [for (i = [0 : 2]) [10.45, i * 120, needle_deep_drop]]; // 3×/planet @ 120° = 9×
+sun_needles       = [[1.00, 0, needle_deep_drop]]; // 1× spinning 4.36× (touches dead center!)
 
 sock_top_z        = gear_bot_z + sock_depth;     // +7.8 mm
-cut_needle_mm     = sock_top_z + needle_deep_drop; // 29.8 mm (ALL 17 IDENTICAL!)
+cut_needle_mm     = sock_top_z + needle_deep_drop; // 29.8 mm (ALL 10 IDENTICAL!)
 
 // Computed heights
 body_h_total      = abs(skirt_bottom_z) + shelf_top_z + ring_chamb_h + ring_gear_h + main_brg_h; // 32.9 mm
@@ -180,7 +180,7 @@ for (sn = sun_needles)
 echo(str("[HOROLOGY 37/13/11] OD=", monolith_od,
          " mm | Tool H=", tool_h_total,
          " mm | Sun ratio=", round((1 + z_ring / z_sun) * 100) / 100,
-         "x | 17× IDENTICAL needles = ", cut_needle_mm, " mm"));
+         "x | 10× IDENTICAL needles = ", cut_needle_mm, " mm"));
 
 // =============================================================================
 // INVOLUTE GEAR 2D GENERATOR

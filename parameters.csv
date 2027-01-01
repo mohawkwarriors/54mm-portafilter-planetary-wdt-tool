@@ -21,8 +21,8 @@ z_sun,ul,11,Center Sun gear (spins 4.36x faster than cap!)
 orbit_r,mm,gear_mod * (z_ring - z_planet) / 2,14.40 mm (= rp_sun + rp_planet!)
 xy_gear_offset,mm,0.10,Per-flank backlash (0.20 mm total mesh play)
 flange_chamb_id,mm,52.8,Lower chamber bore (+0.60 mm/side bottom-up planet entry!)
-flange_od,mm,22.8,Planet lower needle flange (0.25 mm bottom chamfer clears 5x funnels!)
-sun_flange_od,mm,5.0,Sun lower needle flange (0.175 mm bottom chamfer clears C-2 funnel!)
+flange_od,mm,22.8,Planet lower needle flange (0.25 mm bottom chamfer clears 3x @ 120 deg funnels!)
+sun_flange_od,mm,5.0,Sun lower needle flange (0.175 mm bottom chamfer clears C-1 @ 1.00 mm!)
 flange_h,mm,4.2,Solid bottom-loaded needle clamping sleeve
 gear_h,mm,6.0,Common gear face width (5.85/6.00 mm Sun-Planet overlap = 97.5%)
 sun_cradle_gap,mm,0.15,Sun 11T teeth float 0.15 mm above 3x planet lower flanges (no screw!)
@@ -44,5 +44,5 @@ cap_shoulder_od,mm,52.4,Guaranteed steel-only contact on 6810 inner race (clears
 cap_knurl_count,ul,120,Fine Leica vertical micro-knurl flutes
 dot_d,mm,4.2,Flush AMS terracotta turn-counter dot
 needle_bore_d,mm,0.55,Tuned for 0.35 mm wire on 0.4 mm nozzle (test 0.45-0.75 on coupon!)
-needle_funnel_d,mm,1.00,Bottom entry funnel (0.20 mm flat rim margin on planet / 0.175 mm on Sun!)
-needle_count,ul,17,ALL 17 IDENTICAL 29.8 mm cuts (15 planet [5x @ 72 deg] + 2 spinning Sun!)
+needle_funnel_d,mm,1.00,Bottom entry funnel (0.20 mm flat rim margin on planet / 0.82 mm on Sun!)
+needle_count,ul,10,ALL 10 IDENTICAL 29.8 mm cuts (9 planet [3x @ 120 deg] + 1 spinning Sun @ r=1.00 mm; clocked 0/+3/+6 teeth!)

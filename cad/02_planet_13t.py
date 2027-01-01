@@ -2,7 +2,7 @@
 
 Includes: 0.25 mm bottom outer chamfer (zero funnel clipping!), Ø6.2×2.0 mm recessed
 ISO 7380 M3 button-head counterbore, Ø3.35 mm smooth running bore, 13T m=1.20 external
-involute gear, and 5× bottom-loaded needle sockets @ 72° (r = 10.45 mm).
+involute gear, and 3× bottom-loaded needle sockets @ 120° (r = 10.45 mm).
 """
 
 import math
@@ -55,7 +55,7 @@ def build() -> cq.Workplane:
         cq.Solid.makeCone((PLANET_BORE_D + 0.6) / 2.0, PLANET_BORE_D / 2.0, 0.35, cq.Vector(0, 0, M3_CBORE_H - 0.05))
     )
 
-    # 5× vertical bottom-loaded needle sockets @ 72°
+    # 3× vertical bottom-loaded needle sockets @ 120°
     for nr, na in PLANET_NEEDLES:
         a = math.radians(na)
         sock = bottom_needle_socket().translate(cq.Vector(nr * math.cos(a), nr * math.sin(a), 0))
