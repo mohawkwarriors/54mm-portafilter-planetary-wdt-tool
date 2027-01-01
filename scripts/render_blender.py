@@ -2,7 +2,7 @@
 
 Renders ALL 5 README product images directly from the REAL exported B-Rep CAD files
 (parts/*.stl) plus dimension-accurate OTS hardware (6810-2RS, 3x M3x16 ISO 7380,
-1x Ø3x16 dowel, 8x Ø6x3 N52 magnets, 17x 0.35x29.8 mm needles) — zero AI imagery.
+1x Ø3x16 dowel, 8x Ø6x3 N52 magnets, 10x 0.35x29.8 mm needles) — zero AI imagery.
 
 Usage:
     blender --background --python scripts/render_blender.py -- [all|hero1|hero2|hero3|exploded|assembly]
