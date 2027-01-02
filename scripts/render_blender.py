@@ -908,7 +908,8 @@ DISPATCH = {
     "assembly": render_assembly,
 }
 
-for t in targets:
-    print(f"\n=== RENDERING {t} (samples={24 if USE_FAST else SAMPLES}) ===")
-    DISPATCH[t]()
-    print(f"DONE: {t}")
+if __name__ == "__main__":
+    for t in targets:
+        print(f"\n=== RENDERING {t} (samples={24 if USE_FAST else SAMPLES}) ===")
+        DISPATCH[t]()
+        print(f"DONE: {t}")

@@ -41,9 +41,20 @@ The goal was a calm, monolithic desk object—free of visible fasteners or waist
 <br>
 
 <p align="center">
-  <img src="docs/images/tech_cross_section.png" alt="True-to-scale CAD cross-section showing magnet flutes, bottom-up planet clearance, 3x M3x16 retention, and integral Ø4.0 Sun axle" width="100%">
-  <br><sub>Fig. 2 — Verified Section A–A cross-section showing vertical magnet flutes, `3×` `ISO 7380-1 M3×16` planet screws, and the Detail A integral `Ø4.0 × 7.5 mm` Sun axle with `10th` center-sweeping needle.</sub>
+  <img src="docs/images/hero_cross_section_realistic.jpg" alt="Photorealistic Blender Cycles cutaway cross-section of Horology 54 mm Planetary WDT seated on a brushed stainless Breville 54 mm basket" width="100%">
+  <br><sub>Fig. 2 — True-to-scale CAD cutaway (<code>Y = 0.00 mm</code>) rendered in Blender Cycles: vertical N52 magnet flutes, <code>6810-2RS</code> sealed bearings, <code>3× M3×16</code> planet screw engagement, integral <code>Ø4.0 × 7.5 mm</code> Sun axle inside the blind <code>11T</code> bore, and the terracotta <code>10th</code> center-sweeping needle stopping <code>2.0 mm</code> above the Breville basket floor.</sub>
 </p>
+
+<details>
+<summary><b>Dimensioned CAD cross-section (Section A–A, all tolerances in mm)</b></summary>
+
+<br>
+
+<p align="center">
+  <img src="docs/images/tech_cross_section.png" alt="Dimensioned Section A-A CAD cross-section with Detail A integral Ø4.0 Sun axle tolerances" width="100%">
+</p>
+
+</details>
 
 ---
 
@@ -148,46 +159,74 @@ Also on hand: [CA super glue gel](https://www.amazon.com/s?k=Gorilla+Super+Glue+
 
 **Tools & bench prep:** `2.0 mm` hex key, digital calipers, **hardened** wire cutters (or sacrificial cutters) + safety glasses, CA super glue gel, paper towels + IPA, and optional food-safe silicone grease (`Super Lube 93003`) & PTFE tape. *(Do **not** use liquid anaerobic Loctite directly on PETG.)*
 
-### Step 1 — Clean prints & verify tolerances
-1. **Remove PLA supports from `01_monolith_body`:** peel the zero-gap PLA interface cleanly from all three internal ledges—ear notches (`Z=6.0`), rim shelf (`Z=10.5`), and the bottom lip of the **`37T` ring gear (`Z=19.3`)**.
-2. **Deburr bores:** lightly twist a `0.4 mm` nozzle needle (or tip of a spare WDT wire) through each of the `10` bottom needle funnels (`9` planet + `1` Sun) to clear any stray seam blob.
-3. **Check `07_test_fit_coupon` results** before gluing anything: confirm smooth slip on your winning planet bore (`Ø3.35` nom.), **`Ø4.0` Sun-axle bore (`Ø4.35` nom.)**, `6810-2RS` bearing seats, and firm friction on the `0.35 mm` wire.
-
-### Step 2 — Test & glue the N52 magnets
-1. **Measure real disc thickness** with calipers (many "3 mm" N52 magnets measure `2.7–2.9 mm`).
-2. **Dry-test `4` alternating discs first** on your Breville basket to check magnetic breakaway feel. If `4` holds securely without jolting the puck on lift-off, stop at `4`; otherwise use all `8`.
-3. **Glue from underneath:** add **one small drop of CA gel** inside the top of each vertical flute, push each magnet straight up until it sits **`0.10 mm` recessed** above the steel rim face (flush-or-recessed prevents metal-on-metal scraping), and immediately wipe excess glue with IPA. Let cure fully (`~10 min`).
-
-### Step 3 — Pre-tap pilots & seat the `6810-2RS` bearing
-1. **Pre-tap empty:** before installing the cap, thread one `ISO 7380-1 M3×16` screw into each of the **`3` outer `Ø2.65 mm` pilot bores** on `04_monolith_cap` until torque rises, then back it completely out. This cuts crisp PETG threads without pinching the gears later.
-2. **Press outer race into body:** seat the `6810-2RS` evenly into the top pocket of `01_monolith_body` (push on the **outer steel race only**, never the rubber seal or inner race).
-3. **Press cap hub into inner race:** align `04_monolith_cap` squarely over the bearing and press evenly until the `Ø52.4 mm` shoulder bottoms cleanly on the inner steel race—confirm a crisp **`0.8 mm` floating shadow gap** all around the crown.
-
-### Step 4 — Load & clock the planetary train (upside down)
-1. Flip the assembled housing + cap **upside down** on a flat mat.
-2. *(Optional)* Brush a tiny film of food-safe silicone grease into the **`Ø4.35 mm` Sun blind bore** and all three **`Ø3.35 mm` planet bores** (avoid getting grease on the needle sockets).
-3. **Seat `sun_11t` first:** drop the terracotta `11T` Sun gear straight onto the **integral `Ø4.0 × 7.5 mm` cap axle** with the `Ø5.0 mm` needle boss facing UP toward you.
-4. **Drop in `3×` `planet_13t` gears** straight down through the `Ø52.8 mm` bottom chamber so they mesh simultaneously with the `37T` ring and `11T` Sun.
-5. **Clock the planets `+0 / +3 / +6` teeth** (looking straight down at the underside):
-   - **Planet 0 (`+0` teeth):** align one needle hole pointing straight **OUT** radially from center.
-   - **Planet 1 (`+3` teeth):** rotate **`~20°` CW** of straight outward (about `3` teeth off Planet 0).
-   - **Planet 2 (`+6` teeth):** rotate **`~37°` CW** of straight outward (about `6` teeth off Planet 0).
-   - *(Don't stress perfection—even `±1` tooth off still exceeds `98%` total / `96%` perimeter coverage.)*
-
-### Step 5 — Retain planets with `3× M3×16` screws
-1. Drop the **`3× ISO 7380-1 M3×16 mm` button-head screws** into the recessed `Ø6.2×2.0 mm` counterbores. *(Optional: wrap `1` thin strip of PTFE tape on the thread tip for gentle anti-backout friction.)*
-2. Tighten each screw gently with the `2.0 mm` hex key just until you feel slight drag on that planet, then **back off `½ turn`** (`~0.25–0.30 mm` axial spin play). Confirm heads sit **`0.35 mm` recessed** flush beneath the planet flange.
-3. **Test spin right now:** hold the body and turn the crown—all `3` planets should orbit smoothly and the center `11T` Sun should whirl at **`4.36×`** speed with zero clicking or tight spots.
-
-### Step 6 — Batch-cut & press in the `10×` needles
-1. **Wear eye protection.** Mark a **`29.8 mm` tape stop** on a ruler and clip all **`10` stainless `0.35 mm` needles** from the **blunt/crimped end** so the **factory-rounded tip points down** into the espresso puck. *(All `10` are identical!)*
-2. Press **`3` needles into each `planet_13t` (`9` total)** and **`1` needle into the offset `r = 1.00 mm` socket on `sun_11t`** (`10` total), seating each **`3.2 mm` deep** (`22.0 mm` hanging below the rim, stopping `2.0 mm` above the basket floor).
-3. **If a socket feels loose:** pull the wire back out, put a subtle **`~2°` kink** in the top `3 mm` with pliers, and re-insert for glue-free, pull-out-replaceable retention.
-4. *(Optional dual-depth tweak — zero CAD change: trim `2–3` needles to `~25–26 mm` to lightly rake the upper puck layer.)*
-
-### Step 7 — First run & dock check
-- Place the tool gently into **`05_monolith_dock`**—confirm all `10` needle tips clear the well floor (`4.5 mm` safety margin) and the rim rests flush.
-- On your Breville 54 mm portafilter, confirm the `3` anti-rotation feet straddle the ears without lifting the rim, then rotate **`4–5` full turns** (track with the flush terracotta index dot!).
+<table>
+  <tr>
+    <td width="44%" valign="top"><img src="docs/images/step_01_prep.jpg" alt="Step 1: cleaned printed parts with calibration ring and test coupon" width="100%"></td>
+    <td width="56%" valign="top">
+      <b>Step 1 — Clean prints &amp; verify tolerances</b><br><br>
+      1. <b>Remove PLA supports from <code>01_monolith_body</code>:</b> peel the zero-gap PLA interface cleanly from all three internal ledges—ear notches (<code>Z=6.0</code>), rim shelf (<code>Z=10.5</code>), and the bottom lip of the <code>37T</code> ring gear (<code>Z=19.3</code>).<br>
+      2. <b>Deburr bores:</b> lightly twist a <code>0.4 mm</code> nozzle needle (or spare WDT tip) through all <code>10</code> bottom funnels (<code>9</code> planet + <code>1</code> Sun).<br>
+      3. <b>Check <code>07_test_fit_coupon</code>:</b> confirm smooth slip on your winning planet bore (<code>Ø3.35</code> nom.), <b><code>Ø4.0</code> Sun-axle bore (<code>Ø4.35</code> nom.)</b>, <code>6810-2RS</code> seats, and firm wire friction before gluing.
+    </td>
+  </tr>
+  <tr>
+    <td width="44%" valign="top"><img src="docs/images/step_02_magnets.jpg" alt="Step 2: inverted body showing vertical flutes with 4 alternating N52 magnets ready to insert" width="100%"></td>
+    <td width="56%" valign="top">
+      <b>Step 2 — Test &amp; glue the N52 magnets</b><br><br>
+      1. <b>Measure real disc thickness</b> with calipers (many "3 mm" N52 magnets measure <code>2.7–2.9 mm</code>).<br>
+      2. <b>Dry-test <code>4</code> alternating discs first</b> on your Breville basket. If <code>4</code> holds cleanly without jolting the puck on lift-off, stop at <code>4</code>; otherwise use all <code>8</code>.<br>
+      3. <b>Glue from underneath:</b> add <b>one drop of CA gel</b> at the top of each vertical flute, slide each disc up until <b><code>0.10 mm</code> recessed</b> above the steel rim, wipe excess with IPA, and let cure (<code>~10 min</code>).
+    </td>
+  </tr>
+  <tr>
+    <td width="44%" valign="top"><img src="docs/images/step_03_bearing_cap.jpg" alt="Step 3: 6810-2RS bearing above monolith body seat and inverted cap with M3 screw pre-tapping one pilot bore" width="100%"></td>
+    <td width="56%" valign="top">
+      <b>Step 3 — Pre-tap pilots &amp; seat the <code>6810-2RS</code> bearing</b><br><br>
+      1. <b>Pre-tap empty:</b> thread one <code>ISO 7380-1 M3×16</code> screw into each of the <b><code>3</code> outer <code>Ø2.65 mm</code> pilot bores</b> on <code>04_monolith_cap</code> until torque rises, then back out completely.<br>
+      2. <b>Press outer race into body:</b> seat the <code>6810-2RS</code> evenly into the top pocket of <code>01_monolith_body</code> (<b>outer steel race only</b>—never press on the rubber seal).<br>
+      3. <b>Press cap hub into inner race:</b> press <code>04_monolith_cap</code> squarely until the <code>Ø52.4 mm</code> shoulder bottoms cleanly, leaving a crisp <b><code>0.8 mm</code> floating shadow gap</b>.
+    </td>
+  </tr>
+  <tr>
+    <td width="44%" valign="top"><img src="docs/images/step_04_clocking.jpg" alt="Step 4: top-down underside view showing Sun gear on integral axle and 3 clocked planet gears marked with reference dots" width="100%"></td>
+    <td width="56%" valign="top">
+      <b>Step 4 — Load &amp; clock the planetary train (upside down)</b><br><br>
+      1. Flip the housing + cap <b>upside down</b>. <i>(Optional: brush a tiny film of food-safe silicone grease into the <code>Ø4.35 mm</code> Sun bore and three <code>Ø3.35 mm</code> planet bores.)</i><br>
+      2. <b>Seat <code>sun_11t</code> first</b> onto the <b>integral <code>Ø4.0 × 7.5 mm</code> cap axle</b> (<code>Ø5.0 mm</code> needle boss facing UP).<br>
+      3. <b>Drop in <code>3×</code> <code>planet_13t</code> gears</b> straight down through the <code>Ø52.8 mm</code> chamber and <b>clock <code>+0 / +3 / +6</code> teeth</b> (terracotta markers show first hole orientation):<br>
+      &nbsp;&nbsp;• <b>Planet 0 (<code>+0</code>):</b> straight <b>OUT</b> radially from center<br>
+      &nbsp;&nbsp;• <b>Planet 1 (<code>+3</code>):</b> <b><code>~20°</code> CW</b> of outward (~3 teeth)<br>
+      &nbsp;&nbsp;• <b>Planet 2 (<code>+6</code>):</b> <b><code>~37°</code> CW</b> of outward (~6 teeth)<br>
+      <i>(Even ±1 tooth off still exceeds 98% total / 96% perimeter.)</i>
+    </td>
+  </tr>
+  <tr>
+    <td width="44%" valign="top"><img src="docs/images/step_05_screws.jpg" alt="Step 5: two M3x16 screws seated in planet counterbores and third hovering above the remaining planet" width="100%"></td>
+    <td width="56%" valign="top">
+      <b>Step 5 — Retain planets with <code>3× M3×16</code> screws</b><br><br>
+      1. Drop the <b><code>3× ISO 7380-1 M3×16 mm</code> button-head screws</b> into the recessed <code>Ø6.2×2.0 mm</code> counterbores. <i>(Optional: 1 thin wrap of PTFE tape at the thread tip—no liquid Loctite.)</i><br>
+      2. Snug gently with the <code>2.0 mm</code> hex key until slight drag starts, then <b>back off <code>½ turn</code></b> (<code>~0.25–0.30 mm</code> spin play). Heads sit <code>0.35 mm</code> flush inside the flange.<br>
+      3. <b>Test spin now:</b> hold the body and turn the crown—all <code>3</code> planets orbit smoothly and the center Sun whirls at <b><code>4.36×</code></b> speed with zero center screw!
+    </td>
+  </tr>
+  <tr>
+    <td width="44%" valign="top"><img src="docs/images/step_06_needles.jpg" alt="Step 6: ten uniform 29.8 mm WDT needles pressed into planet and Sun sockets with steel parts dish nearby" width="100%"></td>
+    <td width="56%" valign="top">
+      <b>Step 6 — Batch-cut &amp; press in the <code>10×</code> needles</b><br><br>
+      1. <b>Wear eye protection.</b> Mark a <b><code>29.8 mm</code> tape stop</b> on a ruler and clip all <b><code>10</code> stainless <code>0.35 mm</code> needles</b> from the <b>blunt/crimped end</b> so the <b>factory-rounded tip points down</b> into the puck.<br>
+      2. Press <b><code>3</code> needles into each <code>planet_13t</code> (<code>9</code>)</b> and <b><code>1</code> into the offset <code>r = 1.00 mm</code> socket on <code>sun_11t</code></b> (<code>3.2 mm</code> seated; <code>2.0 mm</code> above floor).<br>
+      3. <b>Loose socket?</b> Add a subtle <b><code>~2°</code> kink</b> in the top <code>3 mm</code> for glue-free, pull-out-replaceable friction lock. <i>(Optional: trim 2–3 needles to ~25–26 mm for dual-depth raking.)</i>
+    </td>
+  </tr>
+  <tr>
+    <td width="44%" valign="top"><img src="docs/images/step_07_final.jpg" alt="Step 7: finished Horology WDT seated in matching dock beside realistic Breville 54 mm portafilter" width="100%"></td>
+    <td width="56%" valign="top">
+      <b>Step 7 — First run &amp; dock check</b><br><br>
+      1. Seat the finished tool into <b><code>05_monolith_dock</code></b>—confirm all <code>10</code> tips clear the well floor (<code>4.5 mm</code> margin) and the rim sits flush.<br>
+      2. Place on your Breville 54 mm portafilter—confirm the <code>3</code> anti-rotation feet straddle the ears without lifting the rim, then rotate <b><code>4–5</code> full turns</b> (track with the flush terracotta index dot!).
+    </td>
+  </tr>
+</table>
 
 *All `10` needles stay pull-out replaceable from underneath without opening the gearbox.*
 
@@ -268,21 +307,23 @@ Primary B-Rep CAD lives in modular **CadQuery** scripts under [`cad/`](cad/) (sh
 python3 cad/build_all.py
 python3 scripts/build_solidcraft.py
 blender --background --python scripts/render_blender.py -- all
+blender --background --python scripts/render_assembly_and_cutaway.py -- all
 ```
 
 ```text
 54mm-portafilter-planetary-wdt-tool/
-├── BOM.md                            complete bill of materials w/ Amazon links & filament usage
-├── cad/                              modular CadQuery source (1 script/part + build_all.py)
-├── parts/                            8 individual B-Rep STEP + STL parts
-├── plates/                           Bambu P2S full build + calibration plates (STEP + STL)
-├── solidcraft/                       8 native SolidCraft .sc parts + master assembly + previews/
-├── scripts/build_solidcraft.py       SolidCraft v0.80.0 parametric builder & interference audit
-├── scripts/render_blender.py         headless Blender 4.0 Cycles renderer (real STLs, zero AI)
-├── stl/                              OpenSCAD fallback watertight STLs
-├── wdt_54mm_planetary_gearbox.scad   OpenSCAD reference assembly
-├── parameters.csv                    key dimensions & tolerances
-└── docs/images/                      Blender Cycles CAD renders & technical drawings
+├── BOM.md                              complete bill of materials w/ Amazon links & filament usage
+├── cad/                                modular CadQuery source (1 script/part + build_all.py)
+├── parts/                              8 individual B-Rep STEP + STL parts
+├── plates/                             Bambu P2S full build + calibration plates (STEP + STL)
+├── solidcraft/                         8 native SolidCraft .sc parts + master assembly + previews/
+├── scripts/build_solidcraft.py         SolidCraft v0.80.0 parametric builder & interference audit
+├── scripts/render_blender.py           headless Blender 4.0 Cycles hero/exploded/kit renderer
+├── scripts/render_assembly_and_cutaway.py  realistic cutaway + 7 assembly step renders (real STLs)
+├── stl/                                OpenSCAD fallback watertight STLs
+├── wdt_54mm_planetary_gearbox.scad     OpenSCAD reference assembly
+├── parameters.csv                      key dimensions & tolerances
+└── docs/images/                        Blender Cycles CAD renders & technical drawings
 ```
 
 </details>
