@@ -91,40 +91,23 @@ Handheld WDT tools depend on wrist consistency, while most 3D-printed planetary 
 
 ## 02 — Architecture &amp; Decision Trees
 
-### A. Epicyclic Ratio &amp; Sun-Axle Retention
-True planetary math balances radial tooth forces across three identical `120°` planets: $Z_r = Z_s + 2Z_p$ (`37 = 11 + 2×13`), $(Z_r + Z_s)/3 = 16 \in \mathbb{Z}$, and $\gcd(37, 13) = 1$.
+True planetary math balances radial tooth forces across three identical `120°` planets: $Z_r = Z_s + 2Z_p$ (`37 = 11 + 2×13`), $(Z_r + Z_s)/3 = 16 \in \mathbb{Z}$, and $\gcd(37, 13) = 1$. The three decision trees below trace every key architecture choice and why alternatives were eliminated.
 
-```mermaid
-flowchart TD
-    A["Center Sun & planet retention"] --> B{"Need center needle\nto sweep (0, 0)?"}
-    B -- "No (accept Ø5.9 mm gap)" --> C["4× identical M3×16 screws\n(planets + center Sun)"]
-    B -- "Yes (0.0 mm dead center)" --> D{"Sun axle option"}
-    D -- "Separate steel Ø3×16 dowel" --> E["Extra SKU + blind press risk\nin printed PETG cap"]
-    D -- "Flat-printed Ø4×16 pin" --> F["Extra printed part +\nvertical assembly step"]
-    D -- "Integral Ø4.0×7.5 cap pin" --> G["CHOSEN: Prints vertically\nsupport-free (0 extra SKUs);\nblind Ø4.35 Sun bore leaves\n0.40 mm barrier for r=1.00 needle"]
-```
+<p align="center">
+  <img src="docs/images/tech_tree_01_axle.png" alt="Decision Tree A: Sun-Axle and Gearbox Retention Architecture" width="100%">
+</p>
 
-### B. Portafilter Attachment &amp; Magnet Assembly
+<br>
 
-```mermaid
-flowchart TD
-    A["Hands-free lock on\nBreville 54 mm rim"] --> B{"Attachment method"}
-    B -- "Bayonet twist lugs" --> C["Twisting shifts grounds;\nfussy ear tolerances"]
-    B -- "Magnets + 3 solid ear feet" --> D{"Magnet installation"}
-    D -- "Mid-print pause pockets" --> E["Rejected: ferromagnetic\n0.4 mm hardened steel nozzle\ncan pull loose N52 discs"]
-    D -- "Bottom-entry vertical flutes" --> F["CHOSEN: Slide 4 or 8× N52\nup post-print with CA gel;\n0.10 mm recessed above rim"]
-```
+<p align="center">
+  <img src="docs/images/tech_tree_02_magnets.png" alt="Decision Tree B: Portafilter Locking and Magnet Seating Strategy" width="100%">
+</p>
 
-### C. Needle Layout &amp; Dead-Center Physics
-On a `37T / 13T / 11T` train (`ORBIT_R = 14.40 mm`), reaching `(0, 0)` from a planet requires `r_needle = 14.40 mm`, which swings out to `28.80 mm` and strikes the `25.50 mm` basket wall by `3.30 mm`. Only a needle mounted on the `11T` Sun gear can sweep dead center cleanly.
+<br>
 
-```mermaid
-flowchart TD
-    A["Hit ≥95% coverage\nin ≤5 turns"] --> B{"Needle distribution"}
-    B -- "17× unclocked (Umikot-style)" --> C["Longer wire cut & assembly;\nmore puck dragging"]
-    B -- "9× clocked planets (+0/+3/+6)" --> D["98.7% / 100.0% at 5T,\nbut Ø5.9 mm dead center (~1.3%)"]
-    B -- "9× clocked + 1× Sun (r=1.00)" --> E["CHOSEN: 99.4% / 100.0% at 5T;\n0.0 mm dead center;\nall 10 identical 29.8 mm cuts"]
-```
+<p align="center">
+  <img src="docs/images/tech_tree_03_needles.png" alt="Decision Tree C: Needle Layout and Dead-Center Elimination" width="100%">
+</p>
 
 ---
 
@@ -291,6 +274,7 @@ python3 cad/build_all.py
 python3 scripts/build_solidcraft.py
 blender --background --python scripts/render_blender.py -- all
 blender --background --python scripts/render_assembly_and_cutaway.py -- all
+python3 scripts/render_decision_trees.py
 ```
 
 ```text
@@ -305,6 +289,7 @@ blender --background --python scripts/render_assembly_and_cutaway.py -- all
 ├── scripts/build_solidcraft.py             SolidCraft v0.80.0 builder & interference audit
 ├── scripts/render_blender.py               Cycles hero, docked, macro, exploded & kit renders
 ├── scripts/render_assembly_and_cutaway.py  Cycles boolean cutaway & 7 assembly step renders
+├── scripts/render_decision_trees.py        Swiss-editorial SVG-to-PNG decision tree diagrams
 ├── stl/                                    OpenSCAD reference watertight STLs
 ├── wdt_54mm_planetary_gearbox.scad         OpenSCAD mirror w/ compile-time assertions
 └── docs/images/                            real-CAD Cycles renders & vector diagrams
