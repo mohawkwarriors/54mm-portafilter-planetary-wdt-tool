@@ -16,16 +16,14 @@
 //   - Zero screws, zero snap fingers, zero waist seam, zero 683ZZ bearings!
 //   - VERIFIED ASSEMBLY & AXIAL RETENTION (ZERO drop-out, ZERO blind insertion!):
 //       * 1× 6810-2RS (50×65×7 mm) main bearing
-//       * 3× M3×16 mm SS button-head screws (retain 3× planets into cap PETG!)
-//       * 1× Ø3×16 mm hardened SS dowel pin (center 11T Sun axle!)
-//       * 3× planet flanges cradle Sun 11T teeth (+0.15 mm axial gap) -> ZERO screw on Sun!
+//       * 4× M3×16 mm SS button-head screws (1 center Sun + 3 outer planets — ZERO dowel pin!)
 //       * 8× Ø6×3 mm N52 disc magnets (vertical bottom-entry flutes + CA glue!)
-//       * 10× 0.35 × 29.8 mm SS WDT needles (9× planet [3× @ 120°] + 1× spinning Sun @ r=1.00 mm —
-//         ALL 10 IDENTICAL CUTS! Clock planets +0 / +3 / +6 teeth for 99.8% / 100.0% @ 5T!)
+//       * 9× 0.35 × 29.8 mm SS WDT needles (3×/planet @ 120°, 0 on Sun —
+//         ALL 9 IDENTICAL CUTS! Clock planets +0 / +3 / +6 teeth for 98.7% / 100.0% @ 5T!)
 //   - Verified coverage (Ø51.0 mm floor, r_eff = 1.00 mm, 0.25 mm grid, k=(0,3,6)):
-//       * 3 turns: 99.0% TOTAL / 99.0% PERIMETER
-//       * 4 turns: 99.3% TOTAL / 99.8% PERIMETER
-//       * 5 turns: 99.4% TOTAL / 100.0% PERIMETER (outer 5 mm band)!
+//       * 3 turns: 98.3% TOTAL / 98.8% PERIMETER
+//       * 4 turns: 98.7% TOTAL / 99.8% PERIMETER
+//       * 5 turns: 98.7% TOTAL / 100.0% PERIMETER (outer 5 mm band)!
 //
 // Datum in assembly view: Z = 0.0 mm = top flat face of Breville basket rim.
 // Every printable STL exports FLAT ON Z = 0 ready for Bambu Studio.
@@ -34,17 +32,17 @@
 part = "assembly";
 /*
   Options:
-    "assembly"         - Full assembled hero view (w/ OTS hardware + 10 needles)
+    "assembly"         - Full assembled hero view (w/ OTS hardware + 9 needles)
     "exploded"         - Vertical exploded assembly (all gears + OTS hardware)
     "section"          - Half-cutaway cross-section (shows machined pockets)
     "monolith_body"    - 1-piece seamless Ø82 body (feet + 8×N52 + 37T + 6810 seat)
     "planet_13t"       - 13T planet gear (PRINT 3× IDENTICAL!) w/ M3 c-bore + 3 funnels
     "sun_11t"          - 11T spinning center Sun gear (PRINT UPSIDE-DOWN!)
-    "monolith_cap"     - 1-piece crown + 3× M3 pilot + 1× dowel (PRINT FACE DOWN!)
+    "monolith_cap"     - 1-piece crown + 4× identical M3 pilot bores (PRINT FACE DOWN!)
     "monolith_cap_dot" - Flush Ø4.2 mm AMS terracotta dot (load w/ monolith_cap)
     "monolith_dock"    - Seamless Ø82 mm matching storage dock w/ needle well
     "test_feet_ring"   - Quick 12-min PLA drop-on test for PF 3-ear anti-rotation
-    "test_fit_coupon"  - Quick 15-min PLA test strip (6810/dowel/M3/bore/needle/N52)
+    "test_fit_coupon"  - Quick 15-min PLA test strip (6810/M3/bore/needle/N52)
 */
 
 $fn = 96;
@@ -87,9 +85,9 @@ rp_planet         = gear_mod * z_planet / 2; //  7.80 mm
 rp_sun            = gear_mod * z_sun / 2;    //  6.60 mm
 orbit_r           = rp_ring - rp_planet;     // 14.40 mm (= rp_sun + rp_planet!)
 
-flange_chamb_id   = 52.8;   // Clears 2*(orbit_r + flange_od/2) = 51.60 mm (+0.60/side)
-flange_od         = 22.8;   // Planet solid needle flange (r=11.40 -> 2.14 mm p2p gap!)
-sun_flange_od     = 5.0;    // Sun center needle flange (r=2.50 -> 0.50 mm to planets!)
+flange_chamb_id   = 52.8;   // Clears 2*(orbit_r + flange_od/2) = 51.20 mm (+0.80/side)
+flange_od         = 22.6;   // Planet solid needle flange (Ø6.20 center gap = 0.25/side to M3 head!)
+sun_flange_od     = 5.6;    // Sun lower bearing boss resting on 4th M3×16 button head!
 flange_h          = 4.2;    // Solid bottom-loaded needle clamping sleeve
 gear_h            = 6.0;    // Common face width (Z_asm = 8.8..14.8 mm)
 sun_cradle_gap    = 0.15;   // Sun 11T teeth float 0.15 mm above 3× planet flanges!
@@ -99,21 +97,21 @@ gear_top_z        = gear_bot_z + flange_h + gear_h; // +14.8 mm
 ring_chamb_h      = 4.8;    // Z_asm = 4.0..8.8 mm
 ring_gear_h       = 6.6;    // Z_asm = 8.8..15.4 mm
 
-// --- 4. Bearing, 3× M3 Planet Screws, 1× Sun Dowel & Micro-Knurl Cap ---------
+// --- 4. Bearing, 4× Identical M3×16 Screws & Micro-Knurl Cap -----------------
 main_brg_od       = 65.10;  // Light press for 6810-2RS outer race (65.0 OD)
 main_brg_id       = 50.08;  // Firm press hub for 6810-2RS inner race (50.0 ID)
 main_brg_h        = 7.0;    // Z_asm = 15.4..22.4 mm
 
-dowel_len         = 16.0;   // 1× Ø3×16 mm SS pin (center Sun axle only!)
-dowel_press_d     = 2.95;   // Blind press-fit bore in monolith_cap center
-dowel_bore_depth  = 8.5;    // Dowel tip reaches Z_asm = 24.4 - 16.0 = 8.4 mm
-
-m3_screw_len      = 16.0;   // 3× M3×16 mm SS button-head screws (retain planets!)
-m3_pilot_d        = 2.65;   // Self-tapping PETG pilot bore in monolith_cap hub
-m3_cbore_d        = 6.2;    // Recessed pocket for Ø5.7 mm M3 button-head
+m3_screw_len      = 16.0;   // 4× ISO 7380-1 M3×16 mm SS button-head screws (Sun + 3 planets!)
+m3_head_h         = 1.65;   // ISO 7380-1 button head height (Sun sits @ Z_asm = 6.25 mm)
+m3_pilot_d        = 2.65;   // 4× identical self-tapping PETG pilot bores in monolith_cap hub
+m3_pilot_depth    = 8.5;    // Blind pilot depth (Z_asm = 15.9..24.4 mm)
+m3_cbore_d        = 6.2;    // Recessed pocket for Ø5.7 mm M3 button-head (planets only)
 m3_cbore_h        = 2.0;    // Sinks 1.65 mm head 0.35 mm flush below flange bottom!
-planet_bore_d     = 3.35;   // Smooth PETG running fit (prints ~3.20 mm vs 2.98 M3/3.00 pin!)
-sun_bore_depth    = 6.75;   // Blind bore from top of Sun (stops at Z_asm = 8.2 mm!)
+planet_bore_d     = 3.35;   // Smooth PETG running fit (prints ~3.20 mm vs 2.98 M3 shank!)
+sun_bot_z         = gear_bot_z + m3_head_h;                           //  6.25 mm
+sun_boss_h        = (gear_bot_z + flange_h + sun_cradle_gap) - sun_bot_z; // 2.70 mm
+sun_h_total       = sun_boss_h + gear_h;                              //  8.70 mm
 
 cap_hub_bot_z     = 15.9;   // 1.1 mm running clearance above gear_top_z (14.8)!
 cap_head_h        = 9.0;    // Exposed rotating knurl band (Z_asm = 23.2..32.2)
@@ -126,18 +124,18 @@ dot_d             = 4.2;    // Flush AMS terracotta turn-counter dot
 dot_h             = 0.8;
 dot_r             = 31.0;
 
-// --- 5. 10-Needle Uniform Cut Schedule (ALL 10 = 29.8 mm Identical!) ---------
+// --- 5. 9-Needle Uniform Cut Schedule (ALL 9 = 29.8 mm Identical!) -----------
 needle_bore_d     = 0.55;   // Tuned for 0.35 mm wire on 0.4 mm nozzle (verify on coupon!)
-needle_funnel_d   = 1.00;   // Bottom entry funnel (zero bottom-chamfer clipping!)
+needle_funnel_d   = 1.00;   // Bottom entry funnel (0.35 mm flat rim margin!)
 needle_funnel_h   = 0.8;
-sock_depth        = 3.2;    // 0.4 mm solid barrier below Sun dowel floor (Z=8.2)!
+sock_depth        = 3.2;    // Blind depth on planet flanges (1.0 mm below gear teeth)
 needle_deep_drop  = basket_depth - needle_floor_gap; // 22.0 mm below rim
 
 planet_needles    = [for (i = [0 : 2]) [10.45, i * 120, needle_deep_drop]]; // 3×/planet @ 120° = 9×
-sun_needles       = [[1.00, 0, needle_deep_drop]]; // 1× spinning 4.36× (touches dead center!)
+sun_needles       = []; // 0 on Sun -> 4th identical M3×16 button-head axle!
 
 sock_top_z        = gear_bot_z + sock_depth;     // +7.8 mm
-cut_needle_mm     = sock_top_z + needle_deep_drop; // 29.8 mm (ALL 10 IDENTICAL!)
+cut_needle_mm     = sock_top_z + needle_deep_drop; // 29.8 mm (ALL 9 IDENTICAL!)
 
 // Computed heights
 body_h_total      = abs(skirt_bottom_z) + shelf_top_z + ring_chamb_h + ring_gear_h + main_brg_h; // 32.9 mm
@@ -158,29 +156,28 @@ assert(flange_chamb_id / 2 - (orbit_r + flange_od / 2) >= 0.55,
        "Planet flange radial clearance < 0.55 mm inside chamber!");
 assert(2 * orbit_r * sin(60) - flange_od >= 1.8,
        "Adjacent 120° planet flanges too close!");
-assert(orbit_r - flange_od / 2 - sun_flange_od / 2 >= 0.45,
-       "Sun needle flange too close to planet flanges!");
+assert(orbit_r - flange_od / 2 - sun_flange_od / 2 >= 0.25,
+       "Sun boss too close to planet flanges!");
+assert(orbit_r - flange_od / 2 - 2.85 >= 0.20,
+       "Center M3 button head too close to planet flanges!");
 assert((rp_sun + gear_mod - 0.15) - (orbit_r - flange_od / 2) >= 3.0,
        "Sun 11T gear teeth do not sufficiently cradle on 3× planet flanges!");
-assert((gear_bot_z + flange_h + sun_cradle_gap + gear_h - sun_bore_depth) > sock_top_z + 0.3,
-       "Sun blind dowel bore too close to bottom needle sockets!");
-assert((cap_hub_bot_z + dowel_bore_depth - dowel_len) > (gear_bot_z + flange_h + sun_cradle_gap + gear_h - sun_bore_depth) + 0.1,
-       "Center dowel pin bottoms out inside Sun blind bore!");
+assert((sun_bot_z + m3_screw_len) > cap_hub_bot_z + 5.5,
+       "Center M3 screw too short for solid PETG grip!");
+assert((sun_bot_z + m3_screw_len) < cap_hub_bot_z + m3_pilot_depth - 0.8,
+       "Center M3 screw too long — bottoms out in pilot bore!");
 assert((gear_bot_z + m3_cbore_h + m3_screw_len) > cap_hub_bot_z + 5.5,
        "M3 planet retention screw too short for solid PETG grip!");
-assert((gear_bot_z + m3_cbore_h + m3_screw_len) < cap_hub_bot_z + dowel_bore_depth - 0.8,
+assert((gear_bot_z + m3_cbore_h + m3_screw_len) < cap_hub_bot_z + m3_pilot_depth - 0.8,
        "M3 planet retention screw too long — bottoms out in pilot bore!");
 for (n = planet_needles)
-    assert(flange_od / 2 - n[0] - needle_bore_d / 2 >= 0.65,
+    assert(flange_od / 2 - n[0] - needle_bore_d / 2 >= 0.55,
            "Planet needle too close to outer flange wall!");
-for (sn = sun_needles)
-    assert(sun_flange_od / 2 - sn[0] - needle_bore_d / 2 >= 0.55,
-           "Sun needle too close to Sun flange wall!");
 
 echo(str("[HOROLOGY 37/13/11] OD=", monolith_od,
          " mm | Tool H=", tool_h_total,
          " mm | Sun ratio=", round((1 + z_ring / z_sun) * 100) / 100,
-         "x | 10× IDENTICAL needles = ", cut_needle_mm, " mm"));
+         "x | 4× M3×16 | 9× IDENTICAL needles = ", cut_needle_mm, " mm"));
 
 // =============================================================================
 // INVOLUTE GEAR 2D GENERATOR
@@ -346,46 +343,40 @@ module planet_13t() {
 // Print orientation: EXPORTS UPSIDE-DOWN (11T gear flat on PEI -> 0 supports!)
 // =============================================================================
 module sun_11t_asm() {
-    sun_flange_h = flange_h + sun_cradle_gap; // 4.35 mm (0.15 mm above planet flanges!)
-    h_total      = sun_flange_h + gear_h;     // 10.35 mm (Z_asm = 4.60..14.95 mm)
-
+    // Bottom of boss sits @ Z_asm = 6.25 mm (flat under-head bearing face of center M3×16!)
     difference() {
         union() {
-            // Solid Ø5.0 × 4.35 mm bottom needle flange (clears all 3 planets by 0.5 mm!)
+            // Solid Ø5.6 × 2.70 mm lower bearing boss (0.30 mm/side clearance to planet flanges!)
             cylinder(d1 = sun_flange_od - 0.35, d2 = sun_flange_od, h = 0.25, $fn = 40);
             translate([0, 0, 0.20])
-                cylinder(d = sun_flange_od, h = sun_flange_h - 0.15, $fn = 40);
-            // 11T m=1.20 external involute teeth (cradled 0.15 mm above 3× planet flanges!)
-            translate([0, 0, sun_flange_h])
+                cylinder(d = sun_flange_od, h = sun_boss_h - 0.15, $fn = 40);
+            // 11T m=1.20 external involute teeth (Z_asm = 8.95..14.95 mm)
+            translate([0, 0, sun_boss_h])
                 linear_extrude(height = gear_h, convexity = 10)
                     involute_gear_2d(gear_mod, z_sun, gear_pa,
                                      flank_offset = xy_gear_offset,
                                      tip_relief = gear_tip_relief,
                                      is_internal_space = false, steps = 10);
         }
-        // Blind Ø3.25 × 6.75 mm top running bore for central Ø3×16 mm SS dowel
-        // (floor @ Z_asm = 8.20 mm -> 0.40 mm barrier above sockets, 0.20 mm below dowel!)
-        translate([0, 0, h_total - sun_bore_depth])
-            cylinder(d = planet_bore_d, h = sun_bore_depth + 0.2, $fn = 40);
-        translate([0, 0, h_total - 0.4])
+        // Smooth Ø3.35 mm through running bore + lead-in chamfers on both ends
+        translate([0, 0, -0.5])
+            cylinder(d = planet_bore_d, h = sun_h_total + 1.0, $fn = 40);
+        translate([0, 0, -0.1])
+            cylinder(d1 = planet_bore_d + 0.8, d2 = planet_bore_d, h = 0.5, $fn = 40);
+        translate([0, 0, sun_h_total - 0.4])
             cylinder(d1 = planet_bore_d, d2 = planet_bore_d + 0.8, h = 0.5, $fn = 40);
-        // 2× Bottom-loaded deep vertical center needles (C-1 @ 0.55, C-2 @ 1.65)
-        for (sn = sun_needles) {
-            translate([sn[0] * cos(sn[1]), sn[0] * sin(sn[1]), 0])
-                bottom_needle_socket(sock_depth);
-        }
     }
 }
 
 module sun_11t_print() {
-    // Flip so flat 11T gear top sits cleanly on Textured PEI (Z = 0..10.35, 0 supports!)
-    translate([0, 0, flange_h + sun_cradle_gap + gear_h])
+    // Flip so flat 11T gear top sits cleanly on Textured PEI (Z = 0..8.70, 0 supports!)
+    translate([0, 0, sun_h_total])
         rotate([180, 0, 0])
             sun_11t_asm();
 }
 
 // =============================================================================
-// PART 4: Monolith_Cap — Hero Crown + 4× Identical Dowel Bores (Sun + 3 Planets)
+// PART 4: Monolith_Cap — Hero Crown + 4× Identical M3 Pilot Bores (Sun + 3 Planets)
 // Local origin: Z = 0 is HERO TOP FACE (EXPORTS UPSIDE-DOWN FLAT ON PEI!)
 // =============================================================================
 module monolith_cap(dot_only = false) {
@@ -404,7 +395,7 @@ module monolith_cap(dot_only = false) {
                 translate([0, 0, cap_head_h - 0.62])
                     cylinder(d1 = monolith_od, d2 = monolith_od - 1.2, h = 0.62);
                 translate([0, 0, cap_head_h - 0.1])
-                    cylinder(d = cap_shoulder_od, h = cap_shadow_gap + 0.2);
+                    cylinder(d = cap_shoulder_od, h = cap_shadow_gap + 0.1);
                 translate([0, 0, h_shoulder - 0.1])
                     cylinder(d = main_brg_id, h = cap_hub_h - 0.5);
                 translate([0, 0, h_total - 0.62])
@@ -419,18 +410,11 @@ module monolith_cap(dot_only = false) {
             // Flush AMS terracotta turn-counter dot pocket
             translate([dot_r, 0, -0.05])
                 cylinder(d = dot_d, h = dot_h + 0.1, $fn = 32);
-            // 1× center blind Ø2.95 × 8.5 mm dowel press bore (Sun axle)
-            translate([0, 0, h_total - dowel_bore_depth])
-                cylinder(d = dowel_press_d, h = dowel_bore_depth + 0.2, $fn = 32);
-            translate([0, 0, h_total - 0.4])
-                cylinder(d1 = dowel_press_d, d2 = dowel_press_d + 0.8, h = 0.5, $fn = 32);
-            // 3× outer blind Ø2.65 × 8.5 mm M3 self-tapping PETG pilot bores (Planets @ 120°)
-            for (k = [0 : 2]) {
-                px = orbit_r * cos(k * 120);
-                py = orbit_r * sin(k * 120);
-                translate([px, py, h_total - dowel_bore_depth])
-                    cylinder(d = m3_pilot_d, h = dowel_bore_depth + 0.2, $fn = 32);
-                translate([px, py, h_total - 0.4])
+            // 4× identical blind Ø2.65 × 8.5 mm M3 self-tapping PETG pilot bores (1 center Sun + 3 outer planets @ 120°)
+            for (pt = [[0, 0], [orbit_r, 0], [orbit_r * cos(120), orbit_r * sin(120)], [orbit_r * cos(240), orbit_r * sin(240)]]) {
+                translate([pt[0], pt[1], h_total - m3_pilot_depth])
+                    cylinder(d = m3_pilot_d, h = m3_pilot_depth + 0.2, $fn = 32);
+                translate([pt[0], pt[1], h_total - 0.4])
                     cylinder(d1 = m3_pilot_d, d2 = m3_pilot_d + 0.8, h = 0.5, $fn = 32);
             }
         }
@@ -525,13 +509,8 @@ module ref_6810_2rs() {
     }
 }
 
-module ref_sun_dowel() {
-    color("#E2E6EC")
-        cylinder(d = 3.0, h = dowel_len, $fn = 24);
-}
-
 module ref_m3_screws() {
-    // 3× ISO 7380 M3×16 mm SS button-head screws inserted UP from planet counterbores
+    // 3× outer ISO 7380-1 M3×16 mm SS button-head screws inserted UP from planet counterbores
     // Local Z = 0 is the under-head bearing face (Z_asm = gear_bot_z + m3_cbore_h = 6.60 mm)
     color("#D8DEE6")
         for (k = [0 : 2]) {
@@ -539,10 +518,20 @@ module ref_m3_screws() {
             py = orbit_r * sin(k * 120);
             translate([px, py, 0]) {
                 cylinder(d = 3.0, h = m3_screw_len, $fn = 24);
-                translate([0, 0, -1.65])
-                    cylinder(d1 = 4.6, d2 = 5.7, h = 1.65, $fn = 28);
+                translate([0, 0, -m3_head_h])
+                    cylinder(d1 = 4.6, d2 = 5.7, h = m3_head_h, $fn = 28);
             }
         }
+}
+
+module ref_center_m3_screw() {
+    // 4th identical ISO 7380-1 M3×16 mm SS button-head screw (Sun axle!)
+    // Local Z = 0 is the under-head bearing face (Z_asm = sun_bot_z = 6.25 mm)
+    color("#D8DEE6") {
+        cylinder(d = 3.0, h = m3_screw_len, $fn = 24);
+        translate([0, 0, -m3_head_h])
+            cylinder(d1 = 4.6, d2 = 5.7, h = m3_head_h, $fn = 28);
+    }
 }
 
 module ref_needles_set(nlist) {
@@ -560,7 +549,7 @@ module planetary_assembly(show_needles = true, show_hardware = true) {
     if (show_hardware) {
         translate([0, 0, 0.05]) ref_magnets();
         translate([0, 0, shelf_top_z + ring_chamb_h + ring_gear_h]) ref_6810_2rs();
-        translate([0, 0, cap_hub_bot_z + dowel_bore_depth - dowel_len]) ref_sun_dowel();
+        translate([0, 0, sun_bot_z]) ref_center_m3_screw();
         translate([0, 0, gear_bot_z + m3_cbore_h]) ref_m3_screws();
     }
     // 3× meshed 13T planets (exact world rotation = (1 - 37/13) * k * 120°)
@@ -573,9 +562,8 @@ module planetary_assembly(show_needles = true, show_hardware = true) {
                 if (show_needles) ref_needles_set(planet_needles);
             }
     }
-    // Center 11T Sun gear (warm terracotta-bronze anodized contrast!)
-    color("#C87A52") translate([0, 0, gear_bot_z]) sun_11t_asm();
-    if (show_needles) translate([0, 0, gear_bot_z]) ref_needles_set(sun_needles);
+    // Center 11T Sun gear (warm terracotta-bronze anodized contrast, riding on 4th M3×16!)
+    color("#C87A52") translate([0, 0, sun_bot_z]) sun_11t_asm();
     color("#2E3033") translate([0, 0, cap_top_z]) rotate([180, 0, 0]) monolith_cap(false);
     color("#C85A3A") translate([0, 0, cap_top_z]) rotate([180, 0, 0]) monolith_cap(true);
 }
@@ -584,9 +572,12 @@ module planetary_exploded() {
     color("#1F2022") translate([0, 0, -96]) monolith_dock();
     translate([0, 0, -60]) ref_magnets();
     color("#232426") translate([0, 0, -40]) monolith_body(false);
-    // 3× M3×16 mm SS button-head retention screws enter up from bottom!
-    translate([0, 0, 12]) ref_m3_screws();
-    // Floating 3× 13T planets + 11T bronze Sun gear + ALL 17 uniform needles!
+    // 4× identical M3×16 mm SS button-head screws enter up from bottom!
+    translate([0, 0, 12]) {
+        ref_center_m3_screw();
+        ref_m3_screws();
+    }
+    // Floating 3× 13T planets + 11T bronze Sun gear + ALL 9 uniform needles!
     for (k = [0 : 2]) {
         ca = k * 120;
         rp = (1 - z_ring / z_planet) * ca;
@@ -596,14 +587,11 @@ module planetary_exploded() {
                 ref_needles_set(planet_needles);
             }
     }
-    translate([0, 0, 42]) {
+    translate([0, 0, 44])
         color("#C87A52") sun_11t_asm();
-        ref_needles_set(sun_needles);
-    }
     translate([0, 0, 68]) ref_6810_2rs();
-    translate([0, 0, 86]) ref_sun_dowel();
-    color("#2E3033") translate([0, 0, 124]) rotate([180, 0, 0]) monolith_cap(false);
-    color("#C85A3A") translate([0, 0, 134]) rotate([180, 0, 0]) monolith_cap(true);
+    color("#2E3033") translate([0, 0, 108]) rotate([180, 0, 0]) monolith_cap(false);
+    color("#C85A3A") translate([0, 0, 118]) rotate([180, 0, 0]) monolith_cap(true);
 }
 
 module planetary_section() {

@@ -1,7 +1,7 @@
 """Build ALL Horology 54 mm Planetary WDT components & Master Assembly natively in SolidCraft v0.80.0.
 
 Produces editable parametric SolidCraft (.sc) designs with named parameters, native involute
-gears (gear.insert), native ISO 7380-1 / ISO 8734 / ISO 15 OTS hardware, appearances,
+gears (gear.insert), native ISO 7380-1 / ISO 15 OTS hardware, appearances,
 exploded view, BOM, and exact SMLib B-Rep interference verification.
 
 Outputs under solidcraft/:
@@ -84,7 +84,7 @@ def add_core_params(s):
         ("planet_bore_d",    f"{P.PLANET_BORE_D} mm",    "Smooth running bore"),
         ("needle_bore_d",    f"{P.NEEDLE_BORE_D} mm",    "Friction socket for 0.35 mm wire"),
         ("needle_funnel_d",  f"{P.NEEDLE_FUNNEL_D} mm",  "Bottom entry funnel"),
-        ("cut_needle_mm",    f"{P.CUT_NEEDLE_MM} mm",    "All 10 needles identical cut length"),
+        ("cut_needle_mm",    f"{P.CUT_NEEDLE_MM} mm",    "All 9 needles identical cut length"),
     ]
     for name, expr, comment in defs:
         s.cmd.parameters.add(name=name, expression=expr, comment=comment)
@@ -279,41 +279,35 @@ def build_02_planet():
             add_needle_socket(s, "planet_13t", nr * math.cos(a), nr * math.sin(a), 0.0)
 
         paint(s, "planet_13t", COL_PLANET, PBR_PETG, "Slate Gray PETG")
-        return report_and_save(s, "02_planet_13t.sc", "planet_13t", 2.62)
+        return report_and_save(s, "02_planet_13t.sc", "planet_13t", 2.59)
 
 
 # =============================================================================
-# 3. Part 03 — 11T Sun Gear (Ø15.3 × 10.35 mm · PRINT ORIENTATION = UPSIDE DOWN)
+# 3. Part 03 — 11T Sun Gear (Ø15.3 × 8.70 mm · PRINT ORIENTATION = UPSIDE DOWN)
 # =============================================================================
 def build_03_sun(print_orientation=True):
-    sun_flange_h = P.FLANGE_H + P.SUN_CRADLE_GAP   #  4.35 mm
-    h_total      = sun_flange_h + P.GEAR_H         # 10.35 mm
     with solidcraft.headless() as s:
         add_core_params(s)
-        s.cmd.solid.cylinder(diameter="sun_flange_od", height=f"{sun_flange_h} mm", body_name="sun_11t")
+        s.cmd.solid.cylinder(diameter="sun_flange_od", height=f"{P.SUN_BOSS_H} mm", body_name="sun_11t")
         chamfer_z_edge(s, "sun_11t", P.SUN_FLANGE_OD / 2.0, 0.0, 0.175)
         s.cmd.gear.insert(
             module=P.GEAR_MOD, teeth=P.Z_SUN, pressure_angle=P.GEAR_PA,
             face_width=P.GEAR_H, backlash=2.0 * P.XY_GEAR_OFFSET,
             flank_points=10, clearance=0.25, name="sun_11t_gear",
         )
-        s.cmd.solid.move(bodies=["Body1"], translate=[0, 0, sun_flange_h])
+        s.cmd.solid.move(bodies=["Body1"], translate=[0, 0, P.SUN_BOSS_H])
         s.cmd.solid.combine(target="sun_11t", tools=["Body1"], operation="join")
 
-        # Blind Ø3.35 × 6.75 mm top running bore + lead-in chamfer
-        s.cmd.solid.cylinder(diameter="planet_bore_d", height=f"{P.SUN_BORE_DEPTH + 0.20} mm", base=[0, 0, h_total - P.SUN_BORE_DEPTH], operation="cut", targets=["sun_11t"])
-        s.cmd.solid.cone(diameter="planet_bore_d", top_diameter=f"{P.PLANET_BORE_D + 0.8} mm", height="0.50 mm", base=[0, 0, h_total - 0.40], operation="cut", targets=["sun_11t"])
-
-        # 1× bottom-loaded center needle socket (r = 1.00 mm, sweeps dead center!)
-        for sr, sa in P.SUN_NEEDLES:
-            a = math.radians(sa)
-            add_needle_socket(s, "sun_11t", sr * math.cos(a), sr * math.sin(a), 0.0)
+        # Smooth Ø3.35 mm through running bore + chamfers on both ends
+        s.cmd.solid.cylinder(diameter="planet_bore_d", height=f"{P.SUN_H_TOTAL + 1.0} mm", base=[0, 0, -0.5], operation="cut", targets=["sun_11t"])
+        s.cmd.solid.cone(diameter=f"{P.PLANET_BORE_D + 0.8} mm", top_diameter="planet_bore_d", height="0.50 mm", base=[0, 0, -0.10], operation="cut", targets=["sun_11t"])
+        s.cmd.solid.cone(diameter="planet_bore_d", top_diameter=f"{P.PLANET_BORE_D + 0.8} mm", height="0.50 mm", base=[0, 0, P.SUN_H_TOTAL - 0.40], operation="cut", targets=["sun_11t"])
 
         if print_orientation:
-            s.cmd.solid.move(bodies=["sun_11t"], origin=[0, 0, 0], axis=[1, 0, 0], angle="180 deg", translate=[0, 0, h_total])
+            s.cmd.solid.move(bodies=["sun_11t"], origin=[0, 0, 0], axis=[1, 0, 0], angle="180 deg", translate=[0, 0, P.SUN_H_TOTAL])
 
         paint(s, "sun_11t", COL_SUN, PBR_PETG, "Terracotta Bronze PETG")
-        return report_and_save(s, "03_sun_11t.sc", "sun_11t", 0.76)
+        return report_and_save(s, "03_sun_11t.sc", "sun_11t", 0.73)
 
 
 # =============================================================================
@@ -344,19 +338,17 @@ def build_04_cap():
         # Flush AMS terracotta index dot pocket
         s.cmd.solid.cylinder(diameter=f"{P.DOT_D} mm", height=f"{P.DOT_H + 0.10} mm", base=[P.DOT_R, 0, -0.05], operation="cut", targets=["monolith_cap"])
 
-        # 1× center blind Ø2.95 × 8.5 mm dowel press bore
-        s.cmd.solid.cylinder(diameter=f"{P.DOWEL_PRESS_D} mm", height=f"{P.DOWEL_BORE_DEPTH + 0.2} mm", base=[0, 0, h_total - P.DOWEL_BORE_DEPTH], operation="cut", targets=["monolith_cap"])
-        s.cmd.solid.cone(diameter=f"{P.DOWEL_PRESS_D} mm", top_diameter=f"{P.DOWEL_PRESS_D + 0.8} mm", height="0.50 mm", base=[0, 0, h_total - 0.40], operation="cut", targets=["monolith_cap"])
-
-        # 3× outer blind Ø2.65 × 8.5 mm M3 self-tapping pilot bores (@ 120°)
-        for k in range(3):
-            a = math.radians(k * 120.0)
-            px, py = P.ORBIT_R * math.cos(a), P.ORBIT_R * math.sin(a)
-            s.cmd.solid.cylinder(diameter=f"{P.M3_PILOT_D} mm", height=f"{P.DOWEL_BORE_DEPTH + 0.2} mm", base=[px, py, h_total - P.DOWEL_BORE_DEPTH], operation="cut", targets=["monolith_cap"])
+        # 4× identical blind Ø2.65 × 8.5 mm M3 self-tapping pilot bores (1 center Sun + 3 outer planets @ 120°)
+        pilot_xy = [(0.0, 0.0)] + [
+            (P.ORBIT_R * math.cos(math.radians(k * 120.0)), P.ORBIT_R * math.sin(math.radians(k * 120.0)))
+            for k in range(3)
+        ]
+        for px, py in pilot_xy:
+            s.cmd.solid.cylinder(diameter=f"{P.M3_PILOT_D} mm", height=f"{P.M3_PILOT_DEPTH + 0.2} mm", base=[px, py, h_total - P.M3_PILOT_DEPTH], operation="cut", targets=["monolith_cap"])
             s.cmd.solid.cone(diameter=f"{P.M3_PILOT_D} mm", top_diameter=f"{P.M3_PILOT_D + 0.8} mm", height="0.50 mm", base=[px, py, h_total - 0.40], operation="cut", targets=["monolith_cap"])
 
         paint(s, "monolith_cap", COL_OBSIDIAN, PBR_PETG, "Matte Obsidian PETG")
-        return report_and_save(s, "04_monolith_cap.sc", "monolith_cap", 61.48)
+        return report_and_save(s, "04_monolith_cap.sc", "monolith_cap", 61.47)
 
 
 def build_04b_dot():
@@ -437,7 +429,6 @@ def build_master_assembly(part_paths):
     print("\n=== BUILDING MASTER SOLIDCRAFT ASSEMBLY ===")
     cap_top_z = P.SHELF_TOP_Z + P.RING_CHAMB_H + P.RING_GEAR_H + P.MAIN_BRG_H + P.CAP_SHADOW_GAP + P.CAP_HEAD_H  # 32.2 mm
     brg_z = P.SHELF_TOP_Z + P.RING_CHAMB_H + P.RING_GEAR_H  # 15.4 mm
-    sun_h = P.FLANGE_H + P.SUN_CRADLE_GAP + P.GEAR_H        # 10.35 mm
     tooth_deg = 360.0 / P.Z_PLANET
 
     with solidcraft.headless() as s:
@@ -470,10 +461,10 @@ def build_master_assembly(part_paths):
             occ_p, b_p = insert_part("02", f"02_planet_13t_{k+1}", translate=(px, py, P.GEAR_BOT_Z), rot_z_deg=rp)
             planet_occs.append((occ_p, b_p, px, py, rp))
 
-        # 3. 11T Sun Gear (exported upside-down -> rotate 180° X, lift to GEAR_BOT_Z + sun_h!)
-        occ_sun, b_sun = insert_part("03", "03_sun_11t", translate=(0, 0, P.GEAR_BOT_Z + sun_h), rot_x_deg=180.0)
+        # 3. 11T Sun Gear (exported upside-down -> rotate 180° X, lift to SUN_BOT_Z + SUN_H_TOTAL = 14.95 mm!)
+        occ_sun, b_sun = insert_part("03", "03_sun_11t", translate=(0, 0, P.SUN_BOT_Z + P.SUN_H_TOTAL), rot_x_deg=180.0)
 
-        # 4. Monolith Cap + Flush Terracotta AMS Dot (rotate 180° X, Z=0° so 3× pilot bores align with M3×16 screws!)
+        # 4. Monolith Cap + Flush Terracotta AMS Dot (rotate 180° X, Z=0° so 4× pilot bores align with M3×16 screws!)
         occ_cap, b_cap = insert_part("04", "04_monolith_cap", translate=(0, 0, cap_top_z), rot_x_deg=180.0)
         occ_dot, b_dot = insert_part("04b", "04b_monolith_cap_dot", translate=(0, 0, cap_top_z), rot_x_deg=180.0)
 
@@ -487,25 +478,23 @@ def build_master_assembly(part_paths):
         for bn in [b["name"] for b in s.inspect_design()["bodies"] if b["name"] not in before]:
             paint(s, bn, COL_CHROME, PBR_CHROME, "Chrome Steel")
 
-        # 7. Native ISO 7380-1 — 3× M3×16 mm SS Button-Head Screws (head Z=4.95..6.6, shank Z=6.6..22.6!)
+        # 7. Native ISO 7380-1 — 4× Identical M3×16 mm SS Button-Head Screws (3 planets + 1 center Sun!)
         m3_occs = []
         for k in range(3):
             ca = math.radians(k * 120.0)
             px, py = P.ORBIT_R * math.cos(ca), P.ORBIT_R * math.sin(ca)
             before = {b["name"] for b in s.inspect_design()["bodies"]}
-            rm = s.cmd.parts.fastener(family="button_head_cap_screw", size="M3", length=16, point=[px, py, P.GEAR_BOT_Z + P.M3_CBORE_H], direction=[0, 0, -1], name=f"OTS_M3x16_{k+1}")
+            rm = s.cmd.parts.fastener(family="button_head_cap_screw", size="M3", length=16, point=[px, py, P.GEAR_BOT_Z + P.M3_CBORE_H], direction=[0, 0, -1], name=f"OTS_M3x16_P{k+1}")
             m3_occs.append(rm["occurrence"])
             for bn in [b["name"] for b in s.inspect_design()["bodies"] if b["name"] not in before]:
                 paint(s, bn, COL_STEEL, PBR_METAL, "304 Stainless")
-
-        # 8. Native ISO 8734 — 1× Ø3×16 mm Dowel Pin (Z = 8.4 .. 24.4 mm!)
         before = {b["name"] for b in s.inspect_design()["bodies"]}
-        r_dow = s.cmd.parts.fastener(family="dowel_pin", size="3", length=16, point=[0, 0, 24.4], direction=[0, 0, 1], name="OTS_Dowel_3x16")
-        occ_map["OTS_Dowel_3x16"] = r_dow["occurrence"]
+        r_msun = s.cmd.parts.fastener(family="button_head_cap_screw", size="M3", length=16, point=[0.0, 0.0, P.SUN_BOT_Z], direction=[0, 0, -1], name="OTS_M3x16_Sun")
+        m3_occs.append(r_msun["occurrence"])
         for bn in [b["name"] for b in s.inspect_design()["bodies"] if b["name"] not in before]:
-            paint(s, bn, COL_CHROME, PBR_CHROME, "Hardened Stainless")
+            paint(s, bn, COL_STEEL, PBR_METAL, "304 Stainless")
 
-        # 9. 8× Ø6×3 mm N52 Disc Magnets (Z = 0.10 .. 3.10 mm, 0.10 mm recessed above rim!)
+        # 8. 8× Ø6×3 mm N52 Disc Magnets (Z = 0.10 .. 3.10 mm, 0.10 mm recessed above rim!)
         mag_comp = s.cmd.component.create(name="OTS_N52_Magnets_8x", activate=True)
         occ_map["OTS_N52_Magnets_8x"] = mag_comp["occurrence"]
         for i in range(P.MAG_COUNT):
@@ -516,9 +505,9 @@ def build_master_assembly(part_paths):
             paint(s, mn, COL_CHROME, PBR_CHROME, "N52 Nickel Magnet")
         s.cmd.component.activate.parent()
 
-        # 10. 10× Ø0.35 × 29.8 mm Stainless WDT Needles (Z = -22.0 .. +7.8 mm!)
-        nd_comp = s.cmd.component.create(name="OTS_WDT_Needles_10x", activate=True)
-        occ_map["OTS_WDT_Needles_10x"] = nd_comp["occurrence"]
+        # 9. 9× Ø0.35 × 29.8 mm Stainless WDT Needles (Z = -22.0 .. +7.8 mm!)
+        nd_comp = s.cmd.component.create(name="OTS_WDT_Needles_9x", activate=True)
+        occ_map["OTS_WDT_Needles_9x"] = nd_comp["occurrence"]
         nidx = 1
         for k, (_, _, px, py, rp) in enumerate(planet_occs):
             for nr, na in P.PLANET_NEEDLES:
@@ -528,28 +517,22 @@ def build_master_assembly(part_paths):
                 s.cmd.solid.cylinder(diameter="0.35 mm", height=f"{P.CUT_NEEDLE_MM} mm", base=[nx, ny, P.SOCK_TOP_Z - P.CUT_NEEDLE_MM], body_name=nn)
                 paint(s, nn, COL_STEEL, PBR_METAL, "304 SS WDT Wire")
                 nidx += 1
-        for sr, sa in P.SUN_NEEDLES:
-            a = math.radians(sa)
-            nn = f"Needle_Sun_{nidx}"
-            s.cmd.solid.cylinder(diameter="0.35 mm", height=f"{P.CUT_NEEDLE_MM} mm", base=[sr * math.cos(a), sr * math.sin(a), P.SOCK_TOP_Z - P.CUT_NEEDLE_MM], body_name=nn)
-            paint(s, nn, COL_STEEL, PBR_METAL, "304 SS WDT Wire")
-            nidx += 1
         s.cmd.component.activate.parent()
 
         # Saved Exploded View (vertical teardown matching Blender reference!)
         exp_moves = [
-            {"occurrence": occ_dot, "translate": [0, 0, 88]},
-            {"occurrence": occ_cap, "translate": [0, 0, 72]},
-            {"occurrence": occ_map["OTS_Dowel_3x16"], "translate": [0, 0, 56]},
+            {"occurrence": occ_dot, "translate": [0, 0, 80]},
+            {"occurrence": occ_cap, "translate": [0, 0, 64]},
             {"occurrence": occ_map["OTS_6810_2RS"], "translate": [0, 0, 42]},
             {"occurrence": occ_sun, "translate": [0, 0, 26]},
             {"occurrence": planet_occs[0][0], "translate": [0, 0, 26]},
             {"occurrence": planet_occs[1][0], "translate": [0, 0, 26]},
             {"occurrence": planet_occs[2][0], "translate": [0, 0, 26]},
-            {"occurrence": occ_map["OTS_WDT_Needles_10x"], "translate": [0, 0, 12]},
+            {"occurrence": occ_map["OTS_WDT_Needles_9x"], "translate": [0, 0, 12]},
             {"occurrence": m3_occs[0], "translate": [0, 0, -14]},
             {"occurrence": m3_occs[1], "translate": [0, 0, -14]},
             {"occurrence": m3_occs[2], "translate": [0, 0, -14]},
+            {"occurrence": m3_occs[3], "translate": [0, 0, -14]},
             {"occurrence": occ_map["OTS_N52_Magnets_8x"], "translate": [0, 0, -28]},
             {"occurrence": occ_dock, "translate": [-108, 0, -56]},
         ]

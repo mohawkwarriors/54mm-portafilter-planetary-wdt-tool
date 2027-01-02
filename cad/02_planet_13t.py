@@ -1,4 +1,4 @@
-"""Part 02 — 13T Planet Gear (Ø22.8 × 10.2 mm · PRINT 3× IDENTICAL!).
+"""Part 02 — 13T Planet Gear (Ø22.6 × 10.2 mm · PRINT 3× IDENTICAL!).
 
 Includes: 0.25 mm bottom outer chamfer (zero funnel clipping!), Ø6.2×2.0 mm recessed
 ISO 7380 M3 button-head counterbore, Ø3.35 mm smooth running bore, 13T m=1.20 external

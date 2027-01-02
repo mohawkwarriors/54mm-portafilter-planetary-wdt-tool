@@ -20,29 +20,28 @@ z_planet,ul,13,3x identical planet gears @ 0/120/240 deg
 z_sun,ul,11,Center Sun gear (spins 4.36x faster than cap!)
 orbit_r,mm,gear_mod * (z_ring - z_planet) / 2,14.40 mm (= rp_sun + rp_planet!)
 xy_gear_offset,mm,0.10,Per-flank backlash (0.20 mm total mesh play)
-flange_chamb_id,mm,52.8,Lower chamber bore (+0.60 mm/side bottom-up planet entry!)
-flange_od,mm,22.8,Planet lower needle flange (0.25 mm bottom chamfer clears 3x @ 120 deg funnels!)
-sun_flange_od,mm,5.0,Sun lower needle flange (0.175 mm bottom chamfer clears C-1 @ 1.00 mm!)
+flange_chamb_id,mm,52.8,Lower chamber bore (+0.80 mm/side bottom-up planet entry!)
+flange_od,mm,22.6,Planet lower needle flange (Ø6.20 center gap = 0.25 mm/side to M3 head!)
+sun_flange_od,mm,5.6,Sun lower bearing boss resting on 4th M3x16 head (0.30 mm/side to planet flanges!)
 flange_h,mm,4.2,Solid bottom-loaded needle clamping sleeve
 gear_h,mm,6.0,Common gear face width (5.85/6.00 mm Sun-Planet overlap = 97.5%)
-sun_cradle_gap,mm,0.15,Sun 11T teeth float 0.15 mm above 3x planet lower flanges (no screw!)
+sun_cradle_gap,mm,0.15,Sun 11T teeth float 0.15 mm above 3x planet lower flanges
 main_brg_od,mm,65.10,Light press for 6810-2RS (65.0 mm OD; est printed ~64.95 mm)
 main_brg_id,mm,50.08,Firm press hub for 6810-2RS (50.0 mm ID; prevents cap slip!)
 main_brg_h,mm,7.0,6810-2RS width
-dowel_len,mm,16.0,1x Ø3x16 mm SS pin (center Sun axle only!)
-dowel_press_d,mm,2.95,Center blind press bore in monolith_cap hub (test 2.85/2.95/3.05 on coupon!)
-dowel_bore_depth,mm,8.5,Shared blind depth for center dowel + 3x M3 pilot bores
-m3_screw_len,mm,16.0,3x ISO 7380 M3x16 mm SS button-head screws (NOT DIN 912 socket head!)
-m3_pilot_d,mm,2.65,3x outer self-tapping PETG pilot bores (6.70 mm engage / 1.80 mm headroom)
-m3_cbore_d,mm,6.2,Bottom recessed pocket for Ø5.7 mm max M3 button-head
+m3_screw_len,mm,16.0,4x ISO 7380-1 M3x16 mm SS button-head screws (1 center Sun + 3 outer planets — NO dowel pin!)
+m3_head_h,mm,1.65,ISO 7380-1 M3 button-head height (Sun boss bottom rests @ Z_asm=6.25 mm)
+m3_pilot_d,mm,2.65,4x identical self-tapping PETG pilot bores in monolith_cap hub
+m3_pilot_depth,mm,8.5,Shared blind pilot bore depth (6.35-6.70 mm engage / 1.80-2.15 mm headroom)
+m3_cbore_d,mm,6.2,Bottom recessed pocket for Ø5.7 mm max M3 button-head (planets only)
 m3_cbore_h,mm,2.0,Sinks 1.65 mm max head 0.35 mm flush inside planet flange
-planet_bore_d,mm,3.35,Smooth PETG running fit (prints ~3.20 mm vs 2.98 M3 / 3.00 dowel!)
-sun_bore_depth,mm,6.75,Blind bore from top of Sun (0.20 mm clear below dowel; 0.40 mm barrier!)
+planet_bore_d,mm,3.35,Smooth PETG running fit (prints ~3.20 mm vs 2.98 M3 shank; planets + Sun through-bore!)
+sun_h_total,mm,8.70,Sun total height (2.70 mm lower boss + 6.00 mm 11T gear; Z_asm=6.25..14.95 mm)
 cap_head_h,mm,9.0,Micro-knurled rotating crown height
 cap_shadow_gap,mm,0.8,Floating reveal line above monolith_body
 cap_shoulder_od,mm,52.4,Guaranteed steel-only contact on 6810 inner race (clears 2RS seal!)
 cap_knurl_count,ul,120,Fine Leica vertical micro-knurl flutes
 dot_d,mm,4.2,Flush AMS terracotta turn-counter dot
 needle_bore_d,mm,0.55,Tuned for 0.35 mm wire on 0.4 mm nozzle (test 0.45-0.75 on coupon!)
-needle_funnel_d,mm,1.00,Bottom entry funnel (0.20 mm flat rim margin on planet / 0.82 mm on Sun!)
-needle_count,ul,10,ALL 10 IDENTICAL 29.8 mm cuts (9 planet [3x @ 120 deg] + 1 spinning Sun @ r=1.00 mm; clocked 0/+3/+6 teeth!)
+needle_funnel_d,mm,1.00,Bottom entry funnel (0.35 mm flat rim margin on Ø22.6 planet flange!)
+needle_count,ul,9,ALL 9 IDENTICAL 29.8 mm cuts (3x/planet @ 120 deg; clocked 0/+3/+6 teeth -> 98.7% / 100.0% @ 5T!)
