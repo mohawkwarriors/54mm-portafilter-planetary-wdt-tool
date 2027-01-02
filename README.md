@@ -73,7 +73,7 @@ Handheld WDT tools depend on wrist consistency, while most 3D-printed planetary 
 
 <p align="center">
   <img src="docs/images/hero_cross_section_realistic.jpg" alt="Realistic Blender Cycles cutaway cross-section of Horology 54 mm Planetary WDT seated on a Breville 54 mm basket" width="100%">
-  <br><sub>Fig. 4 — True-to-scale CAD cutaway (<code>Y = 0.00 mm</code>) rendered in Blender Cycles: <code>6810-2RS</code> sealed bearings, vertical N52 flutes, <code>M3×16</code> planet retention, integral <code>Ø4.0 × 7.5 mm</code> Sun axle, and <code>10th</code> Sun needle stopping <code>2.0 mm</code> above the basket floor.</sub>
+  <br><sub>Fig. 4 — True-to-scale CAD cutaway (<code>Y = 0.00 mm</code>) from Blender Cycles, staged over honed limestone: <code>6810-2RS</code> sealed bearings, vertical N52 flutes, <code>M3×16</code> planet retention, integral <code>Ø4.0 × 7.5 mm</code> Sun axle, and the <code>10th</code> Sun needle (highlighted terracotta to distinguish its orbit; all 10 wires are identical stainless steel) stopping <code>2.0 mm</code> above the basket floor.</sub>
 </p>
 
 <details>
@@ -276,6 +276,8 @@ blender --background --python scripts/render_blender.py -- all
 blender --background --python scripts/render_assembly_and_cutaway.py -- all
 python3 scripts/render_decision_trees.py
 ```
+
+*Showcase photography (`Figs. 1–4, 6–7`) is composited directly from the real exported-CAD Cycles renders above for warm architectural studio staging; bench step images in [`ASSEMBLY.md`](ASSEMBLY.md) remain unmodified Cycles renders.*
 
 ```text
 54mm-portafilter-planetary-wdt-tool/
