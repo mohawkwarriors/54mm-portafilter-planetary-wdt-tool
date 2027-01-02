@@ -488,9 +488,10 @@ module test_fit_coupon() {
         for (i = [0 : 2])
             translate([84, 16 + i * 21, -0.5])
                 cylinder(d = 3.25 + i * 0.10, h = h + 1.0, $fn = 36);
+        // Sun integral-axle running bores: 4.25 / 4.35 / 4.45 mm (for Ø4.0 mm cap axle!)
         for (i = [0 : 2])
             translate([98, 16 + i * 21, -0.5])
-                cylinder(d = 2.85 + i * 0.10, h = h + 1.0, $fn = 36);
+                cylinder(d = 4.25 + i * 0.10, h = h + 1.0, $fn = 36);
         for (i = [0 : 2])
             translate([112, 16 + i * 21, -0.5])
                 cylinder(d = 2.55 + i * 0.10, h = h + 1.0, $fn = 36);

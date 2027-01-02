@@ -146,12 +146,50 @@ Also on hand: [CA super glue gel](https://www.amazon.com/s?k=Gorilla+Super+Glue+
   <br><sub>Fig. 7 — Complete printed and OTS hardware layout before bottom-up assembly. Note the `3`-hole `120°` pattern on the inverted `planet_13t` gear, offset `r = 1.00 mm` needle socket on `sun_11t`, `3× M3×16` screws, `10` uniform needles, and empty magnet flutes.</sub>
 </p>
 
-1. **Test & seat the magnets.** Dry-insert **`4` alternating** `Ø6×3 mm` N52 discs first to test magnetic breakaway on your basket—if you prefer softer lift-off without jolting the puck, glue only those `4`; otherwise slide all `8` straight up the vertical flutes with **one drop of CA gel** behind each. Confirm they sit `0.10 mm` recessed above the steel rim face and wipe away excess glue.
-2. **Pre-tap & fit the crown.** Before mounting the cap, **thread an `M3×16` screw into all `3` outer pilot bores once empty** until resistance rises, then back out (cuts clean PETG threads without pinching gears). Light-press the `6810-2RS` bearing evenly into the top seat of `monolith_body`, then press the `Ø50.08 mm` cap hub into the inner steel race of the `6810-2RS`.
-3. **Load & clock the planetary train (upside down).** Flip the housing over. Lightly grease the `Ø4.35 mm` Sun blind bore and the three `Ø3.35 mm` planet bores. Drop `sun_11t` straight onto the **integral `Ø4.0 mm` cap axle** (`11T` teeth facing into the ring cavity), then slide all **`3×` identical `planet_13t`** gears straight down through the `Ø52.8 mm` chamber. **Clock the planets `+0 / +3 / +6` teeth** (looking from below: align Planet 0 with one needle pointing straight **OUT**, Planet 1 rotated **`~20°` CW** of outward, and Planet 2 rotated **`~37°` CW**—even `±1` tooth off still exceeds `98%` total / `96%` perimeter!).
-4. **Fasten & add the `10` needles.** Install the **`3× M3×16 mm` ISO 7380-1 button-head** screws into the planets from underneath: snug gently until a planet starts to drag, then **back off `½ turn` (`~0.25–0.30 mm` spin play)**. Spin the crown to confirm smooth `4.36×` Sun whirl, then press all **`10× 29.8 mm`** needles into the bottom funnels (`3×`/planet @ `120°` + `1×` Sun @ `r = 1.00 mm`). *(If a bore feels slightly loose, put a subtle **`~2°` kink** in the top `3 mm` of wire for glue-free, pull-out-replaceable retention. Optional dual-depth tweak: cut 2–3 needles to `~25–26 mm` in the same sockets to rake the upper bed.)*
+**Tools & bench prep:** `2.0 mm` hex key, digital calipers, **hardened** wire cutters (or sacrificial cutters) + safety glasses, CA super glue gel, paper towels + IPA, and optional food-safe silicone grease (`Super Lube 93003`) & PTFE tape. *(Do **not** use liquid anaerobic Loctite directly on PETG.)*
 
-*All 10 needles remain pull-out replaceable from underneath without disassembling the gearbox.*
+### Step 1 — Clean prints & verify tolerances
+1. **Remove PLA supports from `01_monolith_body`:** peel the zero-gap PLA interface cleanly from all three internal ledges—ear notches (`Z=6.0`), rim shelf (`Z=10.5`), and the bottom lip of the **`37T` ring gear (`Z=19.3`)**.
+2. **Deburr bores:** lightly twist a `0.4 mm` nozzle needle (or tip of a spare WDT wire) through each of the `10` bottom needle funnels (`9` planet + `1` Sun) to clear any stray seam blob.
+3. **Check `07_test_fit_coupon` results** before gluing anything: confirm smooth slip on your winning planet bore (`Ø3.35` nom.), **`Ø4.0` Sun-axle bore (`Ø4.35` nom.)**, `6810-2RS` bearing seats, and firm friction on the `0.35 mm` wire.
+
+### Step 2 — Test & glue the N52 magnets
+1. **Measure real disc thickness** with calipers (many "3 mm" N52 magnets measure `2.7–2.9 mm`).
+2. **Dry-test `4` alternating discs first** on your Breville basket to check magnetic breakaway feel. If `4` holds securely without jolting the puck on lift-off, stop at `4`; otherwise use all `8`.
+3. **Glue from underneath:** add **one small drop of CA gel** inside the top of each vertical flute, push each magnet straight up until it sits **`0.10 mm` recessed** above the steel rim face (flush-or-recessed prevents metal-on-metal scraping), and immediately wipe excess glue with IPA. Let cure fully (`~10 min`).
+
+### Step 3 — Pre-tap pilots & seat the `6810-2RS` bearing
+1. **Pre-tap empty:** before installing the cap, thread one `ISO 7380-1 M3×16` screw into each of the **`3` outer `Ø2.65 mm` pilot bores** on `04_monolith_cap` until torque rises, then back it completely out. This cuts crisp PETG threads without pinching the gears later.
+2. **Press outer race into body:** seat the `6810-2RS` evenly into the top pocket of `01_monolith_body` (push on the **outer steel race only**, never the rubber seal or inner race).
+3. **Press cap hub into inner race:** align `04_monolith_cap` squarely over the bearing and press evenly until the `Ø52.4 mm` shoulder bottoms cleanly on the inner steel race—confirm a crisp **`0.8 mm` floating shadow gap** all around the crown.
+
+### Step 4 — Load & clock the planetary train (upside down)
+1. Flip the assembled housing + cap **upside down** on a flat mat.
+2. *(Optional)* Brush a tiny film of food-safe silicone grease into the **`Ø4.35 mm` Sun blind bore** and all three **`Ø3.35 mm` planet bores** (avoid getting grease on the needle sockets).
+3. **Seat `sun_11t` first:** drop the terracotta `11T` Sun gear straight onto the **integral `Ø4.0 × 7.5 mm` cap axle** with the `Ø5.0 mm` needle boss facing UP toward you.
+4. **Drop in `3×` `planet_13t` gears** straight down through the `Ø52.8 mm` bottom chamber so they mesh simultaneously with the `37T` ring and `11T` Sun.
+5. **Clock the planets `+0 / +3 / +6` teeth** (looking straight down at the underside):
+   - **Planet 0 (`+0` teeth):** align one needle hole pointing straight **OUT** radially from center.
+   - **Planet 1 (`+3` teeth):** rotate **`~20°` CW** of straight outward (about `3` teeth off Planet 0).
+   - **Planet 2 (`+6` teeth):** rotate **`~37°` CW** of straight outward (about `6` teeth off Planet 0).
+   - *(Don't stress perfection—even `±1` tooth off still exceeds `98%` total / `96%` perimeter coverage.)*
+
+### Step 5 — Retain planets with `3× M3×16` screws
+1. Drop the **`3× ISO 7380-1 M3×16 mm` button-head screws** into the recessed `Ø6.2×2.0 mm` counterbores. *(Optional: wrap `1` thin strip of PTFE tape on the thread tip for gentle anti-backout friction.)*
+2. Tighten each screw gently with the `2.0 mm` hex key just until you feel slight drag on that planet, then **back off `½ turn`** (`~0.25–0.30 mm` axial spin play). Confirm heads sit **`0.35 mm` recessed** flush beneath the planet flange.
+3. **Test spin right now:** hold the body and turn the crown—all `3` planets should orbit smoothly and the center `11T` Sun should whirl at **`4.36×`** speed with zero clicking or tight spots.
+
+### Step 6 — Batch-cut & press in the `10×` needles
+1. **Wear eye protection.** Mark a **`29.8 mm` tape stop** on a ruler and clip all **`10` stainless `0.35 mm` needles** from the **blunt/crimped end** so the **factory-rounded tip points down** into the espresso puck. *(All `10` are identical!)*
+2. Press **`3` needles into each `planet_13t` (`9` total)** and **`1` needle into the offset `r = 1.00 mm` socket on `sun_11t`** (`10` total), seating each **`3.2 mm` deep** (`22.0 mm` hanging below the rim, stopping `2.0 mm` above the basket floor).
+3. **If a socket feels loose:** pull the wire back out, put a subtle **`~2°` kink** in the top `3 mm` with pliers, and re-insert for glue-free, pull-out-replaceable retention.
+4. *(Optional dual-depth tweak — zero CAD change: trim `2–3` needles to `~25–26 mm` to lightly rake the upper puck layer.)*
+
+### Step 7 — First run & dock check
+- Place the tool gently into **`05_monolith_dock`**—confirm all `10` needle tips clear the well floor (`4.5 mm` safety margin) and the rim rests flush.
+- On your Breville 54 mm portafilter, confirm the `3` anti-rotation feet straddle the ears without lifting the rim, then rotate **`4–5` full turns** (track with the flush terracotta index dot!).
+
+*All `10` needles stay pull-out replaceable from underneath without opening the gearbox.*
 
 ---
 
@@ -190,7 +228,7 @@ Start with the two calibration prints (`~27 min` total in PLA) before printing t
 | 04b AMS flush terracotta dot | `1×` | `0.01 cm³` | [`step`](parts/04b_monolith_cap_dot.step) | [`stl`](parts/04b_monolith_cap_dot.stl) | [`04_monolith_cap.py`](cad/04_monolith_cap.py) |
 | 05 Monolith storage dock | `1×` | `66.57 cm³` | [`step`](parts/05_monolith_dock.step) | [`stl`](parts/05_monolith_dock.stl) | [`05_monolith_dock.py`](cad/05_monolith_dock.py) |
 | 06 Calibration: PF 3-ear fit ring | `1×` | `24.51 cm³` | [`step`](parts/06_test_feet_ring.step) | [`stl`](parts/06_test_feet_ring.stl) | [`06_test_feet_ring.py`](cad/06_test_feet_ring.py) |
-| 07 Calibration: fit test strip | `1×` | `53.76 cm³` | [`step`](parts/07_test_fit_coupon.step) | [`stl`](parts/07_test_fit_coupon.stl) | [`07_test_fit_coupon.py`](cad/07_test_fit_coupon.py) |
+| 07 Calibration: fit test strip (`Ø4.25–4.45` Sun) | `1×` | `53.59 cm³` | [`step`](parts/07_test_fit_coupon.step) | [`stl`](parts/07_test_fit_coupon.stl) | [`07_test_fit_coupon.py`](cad/07_test_fit_coupon.py) |
 
 *Mirrored identically in [`wdt_54mm_planetary_gearbox.scad`](wdt_54mm_planetary_gearbox.scad) (`+0.00%` Sun / `+0.04%` Cap STL delta) with all compile-time clearance assertions passing.*
 
@@ -213,7 +251,7 @@ Built natively with **SolidCraft `v0.80.0`** (`gear.insert` involute profiles, n
 | [`04b_monolith_cap_dot.sc`](solidcraft/04b_monolith_cap_dot.sc) | `0.01 cm³` | Flush terracotta AMS index dot | — |
 | [`05_monolith_dock.sc`](solidcraft/05_monolith_dock.sc) | `66.57 cm³` (`-0.01%`) | Storage dock w/ `Ø54` needle well & drain vents | [iso](solidcraft/previews/05_monolith_dock.png) |
 | [`06_test_feet_ring.sc`](solidcraft/06_test_feet_ring.sc) | `24.51 cm³` (`-0.00%`) | PF 3-ear calibration fit ring | — |
-| [`07_test_fit_coupon.sc`](solidcraft/07_test_fit_coupon.sc) | `53.76 cm³` (`-0.00%`) | Tolerance calibration strip | [iso](solidcraft/previews/07_test_fit_coupon.png) |
+| [`07_test_fit_coupon.sc`](solidcraft/07_test_fit_coupon.sc) | `53.59 cm³` (`-0.00%`) | Tolerance calibration strip (`Ø4.25–4.45` Sun axle bores) | [iso](solidcraft/previews/07_test_fit_coupon.png) |
 
 *SMLib `inspect.interference` across `42` intersecting pairs reports **zero** unintended gear, axle, housing, magnet, or needle overlaps—only the 4 intentional mechanical engagements (`6810-2RS` inner-race press `35.47 mm³` and `3×` planet `M3×16` pilot bites `9.61 mm³` ea).*
 

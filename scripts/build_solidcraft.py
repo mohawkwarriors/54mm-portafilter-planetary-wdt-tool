@@ -432,9 +432,9 @@ def build_07_coupon():
         # Planet running bores: 3.25 / 3.35 / 3.45
         for i in range(3):
             s.cmd.solid.cylinder(diameter=f"{3.25 + i * 0.10} mm", height=f"{h + 1.0} mm", base=[84.0, 16.0 + i * 21.0, -0.5], operation="cut", targets=["test_fit_coupon"])
-        # Dowel press bores: 2.85 / 2.95 / 3.05
+        # Sun integral-axle running bores: 4.25 / 4.35 / 4.45 (for Ø4.0 mm cap axle!)
         for i in range(3):
-            s.cmd.solid.cylinder(diameter=f"{2.85 + i * 0.10} mm", height=f"{h + 1.0} mm", base=[98.0, 16.0 + i * 21.0, -0.5], operation="cut", targets=["test_fit_coupon"])
+            s.cmd.solid.cylinder(diameter=f"{4.25 + i * 0.10} mm", height=f"{h + 1.0} mm", base=[98.0, 16.0 + i * 21.0, -0.5], operation="cut", targets=["test_fit_coupon"])
         # M3 pilot bores: 2.55 / 2.65 / 2.75
         for i in range(3):
             s.cmd.solid.cylinder(diameter=f"{2.55 + i * 0.10} mm", height=f"{h + 1.0} mm", base=[112.0, 16.0 + i * 21.0, -0.5], operation="cut", targets=["test_fit_coupon"])
@@ -444,7 +444,7 @@ def build_07_coupon():
         # N52 magnet blind pocket: Ø6.20 × 3.10 mm
         s.cmd.solid.cylinder(diameter="mag_d", height=f"{P.MAG_H + 0.2} mm", base=[138.0, 37.0, h - P.MAG_H], operation="cut", targets=["test_fit_coupon"])
         paint(s, "test_fit_coupon", COL_PLANET, PBR_PETG, "PLA Calibration Strip")
-        return report_and_save(s, "07_test_fit_coupon.sc", "test_fit_coupon", 53.76)
+        return report_and_save(s, "07_test_fit_coupon.sc", "test_fit_coupon", 53.59)
 
 
 # =============================================================================

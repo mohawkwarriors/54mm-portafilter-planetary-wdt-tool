@@ -57,7 +57,7 @@ Estimated printed mass assumes `0.4 mm` hardened steel nozzle, `Arachne`, `4` wa
 | `04b` | Flush AMS index dot | `1` | `Ø4.1 × 0.8` | `0.01` | Merged w/ `04` (face down) | None | [STEP](parts/04b_monolith_cap_dot.step) · [STL](parts/04b_monolith_cap_dot.stl) |
 | `05` | Monolith storage dock | `1` | `Ø82.0 × 23.0` | `66.57` | Right-side-up (`0.16 mm`) | None | [STEP](parts/05_monolith_dock.step) · [STL](parts/05_monolith_dock.stl) |
 | `06` | Calibration: 3-ear PF ring | `1` | `Ø82.0 × 12.5` | `24.51` | Right-side-up | None | [STEP](parts/06_test_feet_ring.step) · [STL](parts/06_test_feet_ring.stl) |
-| `07` | Calibration: fit test coupon | `1` | `150.0 × 74.0 × 7.0` | `53.76` | Flat on bed | None | [STEP](parts/07_test_fit_coupon.step) · [STL](parts/07_test_fit_coupon.stl) |
+| `07` | Calibration: fit test coupon (`Ø4.25–4.45` Sun bores) | `1` | `150.0 × 74.0 × 7.0` | `53.59` | Flat on bed | None | [STEP](parts/07_test_fit_coupon.step) · [STL](parts/07_test_fit_coupon.stl) |
 
 - **Tool total:** `6` printed parts (`5` unique STLs incl. merged dot) · `152.5 cm³` (`~93 g` printed)
 - **Full build w/ dock:** `219.1 cm³` (`~134 g` printed) — [`plates/horology_p2s_plate_all.step`](plates/horology_p2s_plate_all.step)
