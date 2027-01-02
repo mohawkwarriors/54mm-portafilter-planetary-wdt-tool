@@ -430,59 +430,183 @@ def add_needles_for_sun(pal, z_top_mm):
     return objs
 
 
-def add_breville_54mm_pf(pal, z_rim_mm=0.0):
-    """Clean dimension-accurate brushed stainless 54 mm Breville portafilter stand-in (no fake logos)."""
-    objs = []
-    # Basket steel rim flange (Ø62.5 OD, Z = -2.2..0)
-    objs.append(make_tube("pf_rim", 31.25, 26.7, 2.2, pal["steel"], (0, 0, z_rim_mm - 2.2), segs=96, bevel_mm=0.3))
-    # Portafilter stainless head bowl (Ø63.8 OD -> tapered bottom Ø54, Z = -31..-2.2)
+def make_revolved_profile(name, prof_mm, mat, loc_mm=(0, 0, 0), rot_deg=(0, 0, 0), segs=72, sharp_deg=42.0):
+    """Build a smooth revolved mesh from (r, z) mm profile points."""
     bm = bmesh.new()
-    prof = [
-        (31.9, -2.2), (31.9, -11.0), (31.4, -22.0), (28.5, -28.0), (22.0, -31.0), (0.0, -31.0)
-    ]
-    verts = [bm.verts.new((r * S, 0, (z_rim_mm + z) * S)) for (r, z) in prof]
+    verts = [bm.verts.new((r * S, 0.0, z * S)) for (r, z) in prof_mm]
     edges = [bm.edges.new((verts[i], verts[i + 1])) for i in range(len(verts) - 1)]
-    bmesh.ops.spin(bm, geom=verts + edges, cent=(0, 0, 0), axis=(0, 0, 1), angle=2 * math.pi, steps=96, use_merge=True)
+    bmesh.ops.spin(bm, geom=verts + edges, cent=(0, 0, 0), axis=(0, 0, 1),
+                   angle=2 * math.pi, steps=segs, use_merge=True)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    mesh = bpy.data.meshes.new("pf_head")
+    mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()
-    head = bpy.data.objects.new("pf_head", mesh)
-    bpy.context.collection.objects.link(head)
-    head.data.materials.append(pal["steel"])
-    set_smooth_sharp(head, 34.0)
-    objs.append(head)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.rotation_euler = Euler([math.radians(a) for a in rot_deg], "XYZ")
+    obj.location = Vector((loc_mm[0] * S, loc_mm[1] * S, loc_mm[2] * S))
+    obj.data.materials.append(mat)
+    set_smooth_sharp(obj, sharp_deg)
+    return obj
 
-    # 3 locking ears at [90°, 210°, 330°], chord ~22 mm, Z = -10.5..-4.5 mm
+
+def make_swept_hollow_spout(name, path_pts_mm, outer_r_mm, wall_mm, mat, segs=28):
+    """Sweep a smooth curved hollow stainless espresso spout along a 3D centerline."""
+    pts = [Vector((p[0] * S, p[1] * S, p[2] * S)) for p in path_pts_mm]
+    n_pts = len(pts)
+    frames = []
+    for i in range(n_pts):
+        if i == 0:
+            t = (pts[1] - pts[0]).normalized()
+        elif i == n_pts - 1:
+            t = (pts[-1] - pts[-2]).normalized()
+        else:
+            t = (pts[i + 1] - pts[i - 1]).normalized()
+        ref = Vector((1, 0, 0)) if abs(t.x) < 0.9 else Vector((0, 1, 0))
+        b = t.cross(ref).normalized()
+        n = b.cross(t).normalized()
+        frames.append((pts[i], t, n, b))
+
+    bm = bmesh.new()
+    outer_rings, inner_rings = [], []
+    for i, (c, t, n, b) in enumerate(frames):
+        # Slightly flare root and add subtle rounded rolled lip at outlet tip
+        u = i / (n_pts - 1)
+        ro = outer_r_mm[i] * S
+        ri = max(0.8 * S, (outer_r_mm[i] - wall_mm) * S)
+        ro_ring, ri_ring = [], []
+        for s in range(segs):
+            ang = 2 * math.pi * s / segs
+            d = n * math.cos(ang) + b * math.sin(ang)
+            ro_ring.append(bm.verts.new(c + d * ro))
+            ri_ring.append(bm.verts.new(c + d * ri))
+        outer_rings.append(ro_ring)
+        inner_rings.append(ri_ring)
+
+    for i in range(n_pts - 1):
+        for s in range(segs):
+            sn = (s + 1) % segs
+            bm.faces.new((outer_rings[i][s], outer_rings[i][sn], outer_rings[i + 1][sn], outer_rings[i + 1][s]))
+            bm.faces.new((inner_rings[i + 1][s], inner_rings[i + 1][sn], inner_rings[i][sn], inner_rings[i][s]))
+    # Cap root & outlet annular rim
+    for s in range(segs):
+        sn = (s + 1) % segs
+        bm.faces.new((outer_rings[0][sn], outer_rings[0][s], inner_rings[0][s], inner_rings[0][sn]))
+        bm.faces.new((outer_rings[-1][s], outer_rings[-1][sn], inner_rings[-1][sn], inner_rings[-1][s]))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    set_smooth_sharp(obj, 48.0)
+    return obj
+
+
+def add_breville_54mm_pf(pal, z_rim_mm=0.0):
+    """Dimension-faithful Breville Barista Express (BES870XL) 54 mm portafilter (no fake logos).
+
+    Sits naturally with BOTH curved twin spout tips AND ergonomic handle pommel resting on Z = -47.5 mm.
+    """
+    objs = []
+    # Rich reflective cast-stainless & satin black phenolic polymer materials (no flat grey look)
+    pf_chrome = make_metal_mat("pf_chrome", (0.80, 0.82, 0.85), roughness=0.11, metallic=1.0, brushed=False)
+    pf_brushed = make_metal_mat("pf_brushed", (0.72, 0.74, 0.77), roughness=0.22, metallic=1.0, brushed=True)
+    pf_grip = make_petg_mat("pf_grip", (0.011, 0.011, 0.013), roughness=0.30, metallic=0.02, layer_strength=0.0)
+    bsdf_grip = pf_grip.node_tree.nodes.get("Principled BSDF")
+    if bsdf_grip and "Coat Weight" in bsdf_grip.inputs:
+        bsdf_grip.inputs["Coat Weight"].default_value = 0.14
+        bsdf_grip.inputs["Coat Roughness"].default_value = 0.28
+
+    # 1. Rolled basket rim flange (Ø62.5 mm OD, Z = -2.2..0.0)
+    objs.append(make_tube("pf_rim", 31.25, 26.7, 2.2, pf_chrome, (0, 0, z_rim_mm - 2.2), segs=96, bevel_mm=0.35))
+
+    # 2. Cast stainless head bowl (real curved underside tapering cleanly to spout boss!)
+    bowl_prof = [
+        (31.8, -2.0), (32.0, -3.5), (32.0, -10.5), (31.8, -14.0),
+        (31.2, -17.8), (30.0, -21.2), (28.1, -24.4), (25.2, -27.2),
+        (21.4, -29.3), (16.5, -30.5), (12.0, -30.8), (10.5, -31.8),
+        (9.2, -33.2), (0.0, -33.2),
+    ]
+    objs.append(make_revolved_profile("pf_head", bowl_prof, pf_chrome, (0, 0, z_rim_mm), segs=96, sharp_deg=44.0))
+
+    # 3. Three 120° locking ears (Z = -10.5..-4.5 mm, nested inside WDT skirt cutouts)
     for i, ea in enumerate((90.0, 210.0, 330.0)):
         bpy.ops.mesh.primitive_cube_add(size=1.0)
         ear = bpy.context.active_object
         ear.name = f"pf_ear_{i}"
-        ear.scale = (21.5 * S, 5.5 * S, 5.2 * S)
+        ear.scale = (21.5 * S, 5.4 * S, 5.2 * S)
         a = math.radians(ea)
         ear.location = (33.0 * math.cos(a) * S, 33.0 * math.sin(a) * S, (z_rim_mm - 7.5) * S)
         ear.rotation_euler = (0, 0, a + math.pi / 2)
         bpy.ops.object.transform_apply(scale=True)
         b = ear.modifiers.new("Bevel", "BEVEL")
-        b.width = 0.8 * S
+        b.width = 0.85 * S
         b.segments = 3
-        ear.data.materials.append(pal["steel"])
-        set_smooth_sharp(ear, 34.0)
+        ear.data.materials.append(pf_brushed)
+        set_smooth_sharp(ear, 36.0)
         objs.append(ear)
 
-    # Dual spout base cylinder & resting height (sits flat at Z = -46.5 mm)
-    objs.append(make_cyl("pf_spout_base", 8.5, 11.0, pal["steel"], (0, 0, z_rim_mm - 41.0), segs=48, bevel_mm=0.8))
-    for sx in (-12.5, 12.5):
-        sp = make_cyl(f"pf_spout_{sx}", 4.2, 11.0, pal["steel"], (sx, 0, z_rim_mm - 45.0),
-                      rot_deg=(0, 36 if sx < 0 else -36, 0), segs=32, bevel_mm=0.6)
-        objs.append(sp)
+    # 4. Sculpted threaded center spout hub (T-junction dome from Z = -32.0 to -39.5)
+    hub_prof = [
+        (0.0, -32.0), (11.2, -32.0), (10.4, -33.2), (9.0, -34.2),
+        (8.6, -36.5), (8.2, -38.4), (7.0, -39.6), (4.6, -40.2), (0.0, -40.2),
+    ]
+    objs.append(make_revolved_profile("pf_spout_hub", hub_prof, pf_chrome, (0, 0, z_rim_mm), segs=64, sharp_deg=44.0))
+    # Subtle matte-black inner flow ring inside hub seam (looks machined)
+    objs.append(make_tube("pf_spout_gasket", 10.6, 8.8, 0.7, pf_grip, (0, 0, z_rim_mm - 32.5), segs=64, bevel_mm=0.1))
 
-    # Ergonomic handle pointing toward -X (matching classic BES870XL proportions!)
-    ferrule = make_cyl("pf_ferrule", 10.5, 18.0, pal["steel"], (-29.0, 0, z_rim_mm - 19.0),
-                       rot_deg=(0, -95.5, 0), segs=48, bevel_mm=0.8)
-    handle = make_cyl("pf_handle", 14.5, 108.0, pal["pf_handle"], (-46.0, 0, z_rim_mm - 21.5),
-                      rot_deg=(0, -95.5, 0), segs=64, bevel_mm=3.2)
-    objs.extend([ferrule, handle])
+    # 5. Curved hollow twin spouts sweeping smoothly out to ±Y (perpendicular to handle, resting at Z = -47.5 mm!)
+    for side in (-1.0, 1.0):
+        path = []
+        radii = []
+        n_seg = 18
+        for i in range(n_seg):
+            u = i / (n_seg - 1)
+            # Smooth cubic curve: exits horizontally from hub @ Z=-36.4, bends gently downward to vertical @ Y=±16.5, Z=-47.5!
+            p0 = Vector((0.0, side * 3.5, z_rim_mm - 36.4))
+            p1 = Vector((0.0, side * 12.2, z_rim_mm - 36.4))
+            p2 = Vector((0.0, side * 16.4, z_rim_mm - 39.2))
+            p3 = Vector((0.0, side * 16.5, z_rim_mm - 47.5))
+            p = ((1-u)**3)*p0 + 3*((1-u)**2)*u*p1 + 3*(1-u)*(u**2)*p2 + (u**3)*p3
+            path.append((p.x, p.y, p.z))
+            # Slightly thicker cast root tapering to crisp 4.3 mm OD stainless spout tip
+            r = 5.4 * (1 - u)**2 + 4.5 * 2 * (1 - u) * u + 4.25 * (u**2)
+            radii.append(r)
+        objs.append(make_swept_hollow_spout(f"pf_spout_{'L' if side < 0 else 'R'}", path, radii, 0.95, pf_chrome, segs=32))
+
+    # 6. Contoured ergonomic handle pointing toward -X, angled 5.2° down so pommel kisses Z = -47.5 mm counter!
+    # Local +Z of revolved profile maps along (-cos θ, 0, -sin θ) via rot_deg = (0, -95.2, 0)!
+    # Origin at bowl entry (-28.5, 0, -18.5): at s = 128 mm (peak R=16.35), cos(-95.67°)=-0.0988
+    # => z_center = -31.15 mm => z_bottom = -47.50 mm EXACTLY flush with twin spout tips!
+    pivot = (-28.5, 0.0, z_rim_mm - 18.5)
+    tilt_rot = (0.0, -95.67, 0.0)
+
+    # 6a. Flared chrome shank & stepped bolster collar (s = 0..29 mm)
+    bolster_prof = [
+        (0.0, 0.0), (13.8, 0.0), (13.2, 2.5), (10.6, 5.2), (10.1, 13.0),
+        (10.8, 17.5), (12.2, 22.0), (12.8, 25.5), (13.0, 27.6), (12.6, 28.4),
+        (12.2, 28.4), (12.2, 29.0), (0.0, 29.0),
+    ]
+    objs.append(make_revolved_profile("pf_bolster", bolster_prof, pf_chrome, pivot, tilt_rot, segs=72, sharp_deg=44.0))
+
+    # 6b. Sculpted ergonomic black phenolic grip (smooth waist → palm swell → domed pommel, s = 28.2..149 mm)
+    grip_pts = [
+        (0.0, 28.2), (12.4, 28.2), (12.9, 29.4), (12.6, 36.0),
+        (12.3, 45.0), (12.6, 56.0), (13.3, 68.0), (14.2, 82.0),
+        (15.2, 98.0), (16.0, 114.0), (16.35, 128.0), (16.2, 136.0),
+        (15.6, 141.5), (14.3, 145.6), (12.4, 148.0), (10.8, 148.6), (0.0, 148.6),
+    ]
+    objs.append(make_revolved_profile("pf_handle", grip_pts, pf_grip, pivot, tilt_rot, segs=80, sharp_deg=48.0))
+
+    # 6c. Minimal flush brushed-chrome end cap medallion (NO fake logos)
+    cap_prof = [
+        (0.0, 148.2), (10.9, 148.2), (11.2, 148.8), (10.4, 149.8),
+        (7.5, 150.6), (3.8, 151.0), (0.0, 151.1),
+    ]
+    objs.append(make_revolved_profile("pf_endcap", cap_prof, pf_brushed, pivot, tilt_rot, segs=64, sharp_deg=42.0))
     return objs
 
 
@@ -574,24 +698,42 @@ def render_hero1():
     scene.render.resolution_y = 900
     set_world((0.92, 0.90, 0.87), 0.38)
 
-    # Travertine counter at Z = -46.5 mm (portafilter spout rests right on counter!)
-    add_plane("counter", 1400, -46.5, pal["travertine"])
-    add_back_wall("wall", 420, 180, 1400, 600, pal["plaster"])
+    # Travertine counter at Z = -47.5 mm (BOTH twin spout tips AND handle pommel rest flush!)
+    add_plane("counter", 1600, -47.5, pal["travertine"])
+    add_back_wall("wall", 440, 180, 1600, 640, pal["plaster"])
 
-    # Breville 54 mm portafilter reference
-    add_breville_54mm_pf(pal, z_rim_mm=0.0)
+    # Off-camera black negative-fill cards so chrome bowl, bolster & curved spouts show crisp liquid metal contrast
+    neg_mat = make_petg_mat("neg_fill", (0.008, 0.008, 0.009), roughness=0.95, metallic=0.0, layer_strength=0.0)
+    for nm, loc, rot, sc in [
+        ("neg_left",  (-320, -110, 60), (0, math.pi / 2, math.radians(-18)), (220, 260, 1.0)),
+        ("neg_right", ( 290,  -40, 40), (0, math.pi / 2, math.radians(24)),  (200, 260, 1.0)),
+    ]:
+        bpy.ops.mesh.primitive_plane_add(size=1.0, location=(loc[0] * S, loc[1] * S, loc[2] * S), rotation=rot)
+        fl = bpy.context.active_object
+        fl.name = nm
+        fl.scale = (sc[0] * S, sc[1] * S, 1.0)
+        fl.data.materials.append(neg_mat)
+
+    # Breville 54 mm BES870XL portafilter reference (angled -14° so twin spouts & full handle read clearly!)
+    pf_objs = add_breville_54mm_pf(pal, z_rim_mm=0.0)
+    bpy.context.view_layer.update()
+    m_rot = Euler((0.0, 0.0, math.radians(-14.0)), "XYZ").to_matrix().to_4x4()
+    for obj in pf_objs:
+        obj.matrix_world = m_rot @ obj.matrix_world
 
     # Real assembled HOROLOGY WDT sitting magnetically on Z = 0.0 rim!
     import_cad_stl("01_monolith_body.stl", "body", pal["obsidian"], (0, 0, SKIRT_BOTTOM_Z))
-    import_cad_stl("04_monolith_cap.stl",  "cap",  pal["obsidian"], (0, 0, CAP_TOP_Z), (180, 0, -25))
-    import_cad_stl("04b_monolith_cap_dot.stl", "dot", pal["dot"], (0, 0, CAP_TOP_Z), (180, 0, -25))
+    import_cad_stl("04_monolith_cap.stl",  "cap",  pal["obsidian"], (0, 0, CAP_TOP_Z), (180, 0, -28))
+    import_cad_stl("04b_monolith_cap_dot.stl", "dot", pal["dot"], (0, 0, CAP_TOP_Z), (180, 0, -28))
     add_6810_2rs(pal, BRG_Z)
 
-    add_area_light("key",  (-240, -260, 290), (-25, 0, 0), 2.8, 300, (1.0, 0.96, 0.90))
-    add_area_light("fill", ( 280, -140, 190), (-25, 0, 0), 1.0, 380, (0.92, 0.96, 1.0))
-    add_area_light("rim",  ( 120,  260, 210), (-10, 0, 8), 1.5, 240, (1.0, 0.97, 0.92))
+    # Sculpted studio softbox lighting (strong key + crisp cool side fill + warm rim strip)
+    add_area_light("key",  (-240, -290, 290), (-50, 0, -6), 3.1, 260, (1.0, 0.96, 0.90))
+    add_area_light("fill", ( 280, -180, 170), (-45, 0, -10), 1.05, 360, (0.91, 0.95, 1.0))
+    add_area_light("rim",  ( 110,  280, 210), (-30, 0, 8), 1.9, 210, (1.0, 0.97, 0.93))
+    add_area_light("strip_low", (40, -260, -2), (-20, 0, -28), 0.55, 110, (1.0, 0.99, 0.97))
 
-    add_camera(scene, (-38, -320, 128), (-38, 0, -8), lens_mm=62.0, fstop=11.0)
+    add_camera(scene, (55, -395, 122), (-54, 6, -6), lens_mm=56.0, fstop=9.0)
     scene.render.filepath = os.path.join(OUT_DIR, "hero_01_espresso_bar.jpg")
     bpy.ops.render.render(write_still=True)
 
