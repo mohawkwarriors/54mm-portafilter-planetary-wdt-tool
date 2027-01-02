@@ -199,14 +199,38 @@ Start with the two calibration prints (`~27 min` total in PLA) before printing t
 </details>
 
 <details>
+<summary><b>Native SolidCraft CAD (<code>solidcraft/</code> — 8 parametric <code>.sc</code> parts + master assembly w/ ISO hardware)</b></summary>
+
+<br>
+
+Built natively with **SolidCraft `v0.80.0`** (`gear.insert` involute profiles, native `ISO 15` / `ISO 7380-1` / `ISO 8734` hardware, named parameters, PBR appearances, saved `Exploded_Teardown` view, and SMLib interference audit). All 8/8 solids are closed and match CadQuery B-Rep volumes within `-0.01%` to `+1.32%`.
+
+| File | Volume (vs CadQuery) | Contents | Preview |
+| :--- | ---: | :--- | :--- |
+| [`horology_54mm_assembly.sc`](solidcraft/horology_54mm_assembly.sc) | `2.2 MB` | Full assembly (`+0/+3/+6` clocked), `6810-2RS`, `3× M3×16`, `Ø3×16` dowel, `8× N52`, `10×` needles, dock, `Exploded_Teardown` | [iso](solidcraft/previews/horology_54mm_assembly.png) · [bottom](solidcraft/previews/horology_54mm_assembly_bottom.png) · [section](solidcraft/previews/horology_54mm_section.png) |
+| [`01_monolith_body.sc`](solidcraft/01_monolith_body.sc) | `82.41 cm³` (`+0.07%`) | Seamless `Ø82×32.9` body + native `37T` internal ring | [iso](solidcraft/previews/01_monolith_body.png) |
+| [`02_planet_13t.sc`](solidcraft/02_planet_13t.sc) | `2.63 cm³` (`+0.49%`) | `13T` planet (`3× @ 120°` sockets, counterbore) | [iso](solidcraft/previews/02_planet_13t.png) |
+| [`03_sun_11t.sc`](solidcraft/03_sun_11t.sc) | `0.77 cm³` (`+1.32%`) | `11T` Sun (`1× @ r=1.00 mm`, print orientation) | [iso](solidcraft/previews/03_sun_11t.png) |
+| [`04_monolith_cap.sc`](solidcraft/04_monolith_cap.sc) | `61.47 cm³` (`-0.01%`) | Crown w/ `120×` Leica flutes & `Ø2.65` pilot bores | [iso](solidcraft/previews/04_monolith_cap.png) |
+| [`04b_monolith_cap_dot.sc`](solidcraft/04b_monolith_cap_dot.sc) | `0.01 cm³` | Flush terracotta AMS index dot | — |
+| [`05_monolith_dock.sc`](solidcraft/05_monolith_dock.sc) | `66.57 cm³` (`-0.01%`) | Storage dock w/ `Ø54` needle well & drain vents | [iso](solidcraft/previews/05_monolith_dock.png) |
+| [`06_test_feet_ring.sc`](solidcraft/06_test_feet_ring.sc) | `24.51 cm³` (`-0.00%`) | PF 3-ear calibration fit ring | — |
+| [`07_test_fit_coupon.sc`](solidcraft/07_test_fit_coupon.sc) | `53.76 cm³` (`-0.00%`) | Tolerance calibration strip | [iso](solidcraft/previews/07_test_fit_coupon.png) |
+
+*SMLib `inspect.interference` across `40` intersecting pairs reports **zero** unintended gear, housing, magnet, or needle overlaps—only the 5 intentional mechanical engagements (`6810-2RS` inner-race press `35.47 mm³`, `3× M3×16` self-tapping pilot bite `9.61 mm³` ea, and `Ø3×16` dowel press `1.80 mm³`).*
+
+</details>
+
+<details>
 <summary><b>Regenerate from parametric source</b></summary>
 
 <br>
 
-Primary B-Rep CAD lives in modular **CadQuery** scripts under [`cad/`](cad/) (shared constants in [`cad/params.py`](cad/params.py), mirrored in [`parameters.csv`](parameters.csv)). The original single-file OpenSCAD reference is kept in [`wdt_54mm_planetary_gearbox.scad`](wdt_54mm_planetary_gearbox.scad).
+Primary B-Rep CAD lives in modular **CadQuery** scripts under [`cad/`](cad/) (shared constants in [`cad/params.py`](cad/params.py), mirrored in [`parameters.csv`](parameters.csv)), mirrored natively in **SolidCraft** via [`scripts/build_solidcraft.py`](scripts/build_solidcraft.py). The original single-file OpenSCAD reference is kept in [`wdt_54mm_planetary_gearbox.scad`](wdt_54mm_planetary_gearbox.scad).
 
 ```bash
 python3 cad/build_all.py
+python3 scripts/build_solidcraft.py
 blender --background --python scripts/render_blender.py -- all
 ```
 
@@ -216,6 +240,8 @@ blender --background --python scripts/render_blender.py -- all
 ├── cad/                              modular CadQuery source (1 script/part + build_all.py)
 ├── parts/                            8 individual B-Rep STEP + STL parts
 ├── plates/                           Bambu P2S full build + calibration plates (STEP + STL)
+├── solidcraft/                       8 native SolidCraft .sc parts + master assembly + previews/
+├── scripts/build_solidcraft.py       SolidCraft v0.80.0 parametric builder & interference audit
 ├── scripts/render_blender.py         headless Blender 4.0 Cycles renderer (real STLs, zero AI)
 ├── stl/                              OpenSCAD fallback watertight STLs
 ├── wdt_54mm_planetary_gearbox.scad   OpenSCAD reference assembly
