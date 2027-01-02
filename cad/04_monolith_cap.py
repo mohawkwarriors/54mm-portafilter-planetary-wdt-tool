@@ -1,8 +1,8 @@
-"""Part 04 — Monolith Cap (Ø82 × 16.3 mm, prints hero face DOWN on Textured PEI!).
+"""Part 04 — Monolith Cap (Ø82 × 23.8 mm incl. integral Ø4.0 Sun axle, prints hero face DOWN!).
 
 Includes: 120 Leica-style vertical micro-knurl flutes, flush Ø4.2 × 0.8 mm terracotta
 AMS dot pocket, Ø52.4 mm steel-only bearing shoulder, Ø50.08 mm firm-press inner race hub,
-1× center + 3× outer identical blind Ø2.65 mm M3 self-tapping pilot bores.
+integral Ø4.0 × 7.5 mm Sun axle pin (0.60 mm root collar, zero dowel!), and 3× blind Ø2.65 mm M3 pilot bores.
 """
 
 import math
@@ -22,6 +22,9 @@ from params import (
     MAIN_BRG_ID,
     MONOLITH_OD,
     ORBIT_R,
+    SUN_AXLE_D,
+    SUN_AXLE_FILLET,
+    SUN_AXLE_LEN,
     make_chamfered_cylinder,
 )
 
@@ -37,6 +40,19 @@ def build(dot_only: bool = False) -> cq.Workplane:
     shoulder = cq.Workplane("XY").workplane(offset=CAP_HEAD_H - 0.1).circle(CAP_SHOULDER_OD / 2.0).extrude(CAP_SHADOW_GAP + 0.1)
     hub = make_chamfered_cylinder(MAIN_BRG_ID, CAP_HUB_H, bot_ch=0.0, top_ch=0.60).translate((0, 0, h_shoulder))
     part = head.union(shoulder).union(hub)
+
+    # Integral Ø4.0 × 7.5 mm vertical Sun axle pin w/ 0.60 mm root collar & 0.40 mm tip chamfer (prints support-free!)
+    axle_pts = [
+        (0.0, h_total - 0.2),
+        (SUN_AXLE_D / 2.0 + SUN_AXLE_FILLET, h_total - 0.2),
+        (SUN_AXLE_D / 2.0 + SUN_AXLE_FILLET, h_total),
+        (SUN_AXLE_D / 2.0, h_total + SUN_AXLE_FILLET),
+        (SUN_AXLE_D / 2.0, h_total + SUN_AXLE_LEN - 0.40),
+        (SUN_AXLE_D / 2.0 - 0.40, h_total + SUN_AXLE_LEN),
+        (0.0, h_total + SUN_AXLE_LEN),
+    ]
+    axle = cq.Workplane("XZ").polyline(axle_pts).close().revolve(360.0, (0.0, 0.0), (0.0, 1.0))
+    part = part.union(axle)
 
     # 120 Leica-style vertical micro-knurl flutes (single compound cut for speed!)
     knurl_solids = []
@@ -58,12 +74,10 @@ def build(dot_only: bool = False) -> cq.Workplane:
     # Flush AMS terracotta dot pocket
     part = part.cut(cq.Solid.makeCylinder(DOT_D / 2.0, DOT_H + 0.10, cq.Vector(DOT_R, 0, -0.05)))
 
-    # 4× identical blind Ø2.65 × 8.5 mm M3 self-tapping pilot bores (1 center Sun + 3 outer planets @ 120°)
-    pilot_xy = [(0.0, 0.0)] + [
-        (ORBIT_R * math.cos(math.radians(k * 120.0)), ORBIT_R * math.sin(math.radians(k * 120.0)))
-        for k in range(3)
-    ]
-    for px, py in pilot_xy:
+    # 3× outer blind Ø2.65 × 8.5 mm M3 self-tapping pilot bores (@ 120°)
+    for k in range(3):
+        ang = math.radians(k * 120.0)
+        px, py = ORBIT_R * math.cos(ang), ORBIT_R * math.sin(ang)
         part = part.cut(cq.Solid.makeCylinder(M3_PILOT_D / 2.0, M3_PILOT_DEPTH + 0.2, cq.Vector(px, py, h_total - M3_PILOT_DEPTH)))
         part = part.cut(
             cq.Solid.makeCone(M3_PILOT_D / 2.0, (M3_PILOT_D + 0.8) / 2.0, 0.50, cq.Vector(px, py, h_total - 0.40))

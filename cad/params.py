@@ -46,8 +46,8 @@ RP_SUN           = GEAR_MOD * Z_SUN / 2.0      #  6.60 mm
 ORBIT_R          = RP_RING - RP_PLANET         # 14.40 mm (= RP_SUN + RP_PLANET)
 
 FLANGE_CHAMB_ID  = 52.8     # Clears Ø51.20 planet sweep bottom-up (+0.80/side)
-FLANGE_OD        = 22.6     # Planet solid needle flange (Ø6.20 center gap = 0.25 mm/side to M3 head!)
-SUN_FLANGE_OD    = 5.6      # Sun bearing boss resting on 4th M3x16 head (0.30 mm/side to planet flanges)
+FLANGE_OD        = 22.6     # Planet solid needle flange (0.35 mm flat rim outside funnel)
+SUN_FLANGE_OD    = 5.0      # Sun center needle flange (0.65 mm/side clear to planet flanges)
 FLANGE_H         = 4.2      # Bottom-loaded needle clamping sleeve
 GEAR_H           = 6.0      # Common face width
 SUN_CRADLE_GAP   = 0.15     # Sun 11T teeth float 0.15 mm above planet flanges
@@ -57,21 +57,27 @@ GEAR_TOP_Z       = GEAR_BOT_Z + FLANGE_H + GEAR_H  # 14.8 mm
 RING_CHAMB_H     = 4.8      # Z_asm = 4.0..8.8 mm
 RING_GEAR_H      = 6.6      # Z_asm = 8.8..15.4 mm
 
-# --- 4. Bearing, 4× Identical M3×16 Screws & Crown Cap -----------------------
+# --- 4. Bearing, 3× M3×16 Screws, Integral Sun Axle & Crown Cap -------------
 MAIN_BRG_OD      = 65.10    # Light press for 6810-2RS outer race (65.0 OD)
 MAIN_BRG_ID      = 50.08    # Firm press hub for 6810-2RS inner race (50.0 ID)
 MAIN_BRG_H       = 7.0      # Z_asm = 15.4..22.4 mm
 
-M3_SCREW_LEN     = 16.0     # 4× ISO 7380-1 M3×16 mm SS button-head screws (1 center Sun + 3 outer planets)
-M3_HEAD_H        = 1.65     # ISO 7380-1 M3 button-head height (Sun rests on flat under-head @ Z=6.25 mm)
-M3_PILOT_D       = 2.65     # 4× identical self-tapping PETG pilot bores in cap hub
-M3_PILOT_DEPTH   = 8.5      # Blind pilot bore depth (Z_asm = 15.9..24.4 mm; 2.15 mm tip clearance on Sun)
-M3_CBORE_D       = 6.20     # Recessed pocket for Ø5.7 mm max button-head (planets only)
+SUN_AXLE_D       = 4.00     # Integral printed Sun axle on monolith_cap (zero dowel pin!)
+SUN_AXLE_LEN     = 7.50     # Tip @ Z_asm = 15.9 - 7.5 = 8.40 mm (0.20 mm clear above bore floor)
+SUN_AXLE_FILLET  = 0.60     # 45° root collar (Ø5.2 -> Ø4.0 mm, clears Sun top by 0.35 mm)
+SUN_BORE_D       = 4.35     # Blind top running bore in Sun (2.92 mm wall to 11T tooth roots!)
+SUN_BORE_DEPTH   = 6.75     # Blind bore floor @ Z_asm = 8.20 mm (0.40 mm barrier above socket)
+
+M3_SCREW_LEN     = 16.0     # 3× ISO 7380-1 M3×16 mm SS button-head screws (planets only)
+M3_HEAD_H        = 1.65     # ISO 7380-1 M3 button-head height
+M3_PILOT_D       = 2.65     # 3× self-tapping PETG pilot bores in cap hub
+M3_PILOT_DEPTH   = 8.5      # Blind pilot bore depth (Z_asm = 15.9..24.4 mm; 1.80 mm headroom)
+M3_CBORE_D       = 6.20     # Recessed pocket for Ø5.7 mm max button-head
 M3_CBORE_H       = 2.00     # Sinks 1.65 mm head 0.35 mm flush
-PLANET_BORE_D    = 3.35     # Prints ~3.20 mm smooth running fit (planets + Sun through-bore)
-SUN_BOT_Z        = GEAR_BOT_Z + M3_HEAD_H          #  6.25 mm (sits on 4th M3 button head)
-SUN_BOSS_H       = (GEAR_BOT_Z + FLANGE_H + SUN_CRADLE_GAP) - SUN_BOT_Z  # 2.70 mm
-SUN_H_TOTAL      = SUN_BOSS_H + GEAR_H             #  8.70 mm (Z_asm = 6.25..14.95 mm)
+PLANET_BORE_D    = 3.35     # Prints ~3.20 mm smooth running fit (planets only)
+SUN_BOT_Z        = GEAR_BOT_Z                      #  4.60 mm
+SUN_BOSS_H       = FLANGE_H + SUN_CRADLE_GAP       #  4.35 mm
+SUN_H_TOTAL      = SUN_BOSS_H + GEAR_H             # 10.35 mm (Z_asm = 4.60..14.95 mm)
 
 CAP_HUB_BOT_Z    = 15.9
 CAP_HEAD_H       = 9.0
@@ -84,16 +90,16 @@ DOT_D            = 4.2
 DOT_H            = 0.8
 DOT_R            = 31.0
 
-# --- 5. 9-Needle Uniform Cut Schedule (ALL 9 = 29.8 mm!) ---------------------
+# --- 5. 10-Needle Uniform Cut Schedule (ALL 10 = 29.8 mm!) -------------------
 NEEDLE_BORE_D    = 0.55     # Verify on test_fit_coupon for 0.35 mm wire
 NEEDLE_FUNNEL_D  = 1.00     # Zero bottom-chamfer clipping
 NEEDLE_FUNNEL_H  = 0.80
-SOCK_DEPTH       = 3.20     # Blind depth on planet flanges (1.0 mm floor margin below gear teeth)
+SOCK_DEPTH       = 3.20     # 0.40 mm solid barrier below Sun blind bore floor (Z=8.20)
 NEEDLE_DEEP_DROP = BASKET_DEPTH - NEEDLE_FLOOR_GAP  # 22.0 mm
 
 PLANET_NEEDLES: List[Tuple[float, float]] = [(10.45, i * 120.0) for i in range(3)]
-SUN_NEEDLES: List[Tuple[float, float]]    = []  # 0 on Sun -> 4th identical M3×16 button-head axle!
-PLANET_CLOCK_TEETH: Tuple[int, int, int]  = (0, 3, 6)  # +0 / +3 / +6 teeth -> 98.7% / 100.0% @ 5T!
+SUN_NEEDLES: List[Tuple[float, float]]    = [(1.00, 0.0)]  # Sweeps dead center (0,0)!
+PLANET_CLOCK_TEETH: Tuple[int, int, int]  = (0, 3, 6)  # +0 / +3 / +6 teeth -> 99.4% / 100.0% @ 5T!
 
 SOCK_TOP_Z       = GEAR_BOT_Z + SOCK_DEPTH          # +7.8 mm
 CUT_NEEDLE_MM    = SOCK_TOP_Z + NEEDLE_DEEP_DROP    # 29.8 mm

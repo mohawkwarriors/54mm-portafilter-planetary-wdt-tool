@@ -1,8 +1,8 @@
 """Headless Blender 4.0 Cycles studio renderer for HOROLOGY 54 mm Planetary WDT.
 
 Renders ALL 5 README product images directly from the REAL exported B-Rep CAD files
-(parts/*.stl) plus dimension-accurate OTS hardware (6810-2RS, 4x M3x16 ISO 7380-1,
-8x Ø6x3 N52 magnets, 9x 0.35x29.8 mm needles) — zero AI imagery.
+(parts/*.stl) plus dimension-accurate OTS hardware (6810-2RS, 3x M3x16 ISO 7380-1,
+8x Ø6x3 N52 magnets, 10x 0.35x29.8 mm needles) — zero AI imagery.
 
 Usage:
     blender --background --python scripts/render_blender.py -- [all|hero1|hero2|hero3|exploded|assembly]
@@ -41,9 +41,9 @@ Z_PLANET         = 13
 FLANGE_H         = 4.2
 GEAR_H           = 6.0
 SUN_CRADLE_GAP   = 0.15
-SUN_BOT_Z        = GEAR_BOT_Z + M3_HEAD_H                #  6.25
-SUN_BOSS_H       = (GEAR_BOT_Z + FLANGE_H + SUN_CRADLE_GAP) - SUN_BOT_Z  # 2.70
-SUN_H_TOTAL      = SUN_BOSS_H + GEAR_H                   #  8.70
+SUN_BOT_Z        = GEAR_BOT_Z                            #  4.60
+SUN_BOSS_H       = FLANGE_H + SUN_CRADLE_GAP             #  4.35
+SUN_H_TOTAL      = SUN_BOSS_H + GEAR_H                   # 10.35
 CAP_H_TOTAL      = CAP_HEAD_H + CAP_SHADOW_GAP + 6.5     # 16.30
 CAP_TOP_Z        = SHELF_TOP_Z + RING_CHAMB_H + RING_GEAR_H + MAIN_BRG_H + CAP_SHADOW_GAP + CAP_HEAD_H  # 32.2
 BRG_Z            = SHELF_TOP_Z + RING_CHAMB_H + RING_GEAR_H  # 15.4
@@ -52,7 +52,7 @@ MAG_PHASE_DEG    = 4.0
 CUT_NEEDLE_MM    = 29.8
 NEEDLE_DROP      = 22.0
 PLANET_NEEDLES   = [(10.45, i * 120.0) for i in range(3)]
-SUN_NEEDLES      = []
+SUN_NEEDLES      = [(1.00, 0.0)]
 PLANET_CLOCK_TEETH = (0, 3, 6)  # +0 / +3 / +6 teeth CCW (360/13 deg per tooth)
 
 # Allow passing scene selector after "--"
@@ -645,7 +645,7 @@ def render_hero3():
         px = ORBIT_R * math.cos(math.radians(ca))
         py = ORBIT_R * math.sin(math.radians(ca))
         import_cad_stl("02_planet_13t.stl", f"planet_{k}", pal["planet"], (px, py, z_gear), (0, 0, rp))
-    import_cad_stl("03_sun_11t.stl", "sun", pal["sun"], (0, 0, z_gear + M3_HEAD_H + SUN_H_TOTAL), (180, 0, 0))
+    import_cad_stl("03_sun_11t.stl", "sun", pal["sun"], (0, 0, z_gear + SUN_H_TOTAL), (180, 0, 0))
 
     add_area_light("key",  (-160, -160, 220), (0, 0, 22), 1.65, 200, (1.0, 0.97, 0.93))
     add_area_light("fill", ( 190, -110, 170), (0, 0, 22), 0.75, 260, (0.93, 0.96, 1.0))
@@ -672,13 +672,12 @@ def render_exploded():
     add_magnets_ring(pal, -72.0)
     import_cad_stl("01_monolith_body.stl", "body", pal["obsidian"], (0, 0, -40.0))
 
-    # 4× identical M3×16 button-head screws below gears (3 outer planets + 1 center Sun!)
+    # 3× M3×16 button-head screws below planets (planets only — integral Ø4.0 axle on cap!)
     for k in range(3):
         a = math.radians(k * 120.0)
         add_m3_button_head(f"m3_{k}", pal, (ORBIT_R * math.cos(a), ORBIT_R * math.sin(a), 2.0))
-    add_m3_button_head("m3_sun", pal, (0.0, 0.0, 1.65))
 
-    # 3× 13T planets + 11T Sun + all 9× 29.8 mm needles (needle tips +25.4, gear top +62.2)
+    # 3× 13T planets + 11T Sun + all 10× 29.8 mm needles (needle tips +25.4, gear top +62.35)
     z_g = 52.0
     for k in range(3):
         ca = k * 120.0
@@ -687,7 +686,8 @@ def render_exploded():
         py = ORBIT_R * math.sin(math.radians(ca))
         import_cad_stl("02_planet_13t.stl", f"planet_{k}", pal["planet"], (px, py, z_g), (0, 0, rp))
         add_needles_for_planet(pal, px, py, z_g + 3.2, rp, f"p{k}")
-    import_cad_stl("03_sun_11t.stl", "sun", pal["sun"], (0, 0, z_g + 1.65 + SUN_H_TOTAL), (180, 0, 0))
+    import_cad_stl("03_sun_11t.stl", "sun", pal["sun"], (0, 0, z_g + SUN_H_TOTAL), (180, 0, 0))
+    add_needles_for_sun(pal, z_g + 3.2)
 
     add_6810_2rs(pal, 84.0)
     import_cad_stl("04_monolith_cap.stl", "cap", pal["obsidian"], (0, 0, 130.0), (180, 0, -25))
@@ -725,23 +725,23 @@ def render_assembly():
         col, row = i % 4, i // 4
         make_cyl(f"kit_mag_{i}", 3.0, 3.0, pal["chrome"], (-60 + col * 10.0, -46 - row * 10.0, 0.0), segs=40, bevel_mm=0.18)
 
-    # CENTER: Upside-down 04_monolith_cap (shows wide Ø50.08 hub + 4 identical Ø2.65 M3 pilot bores!)
+    # CENTER: Upside-down 04_monolith_cap (shows integral Ø4.0 Sun axle + 3 outer Ø2.65 M3 pilot bores!)
     import_cad_stl("04_monolith_cap.stl", "cap_inv", pal["obsidian"], (0, 34, 0.0), (0, 0, 20))
 
-    # 1× Sun 11T (terracotta, through-bore!) + 3× Planet 13T (1 flipped showing EXACT 3 funnels @ 120° + M3 cbore!)
+    # 1× Sun 11T (terracotta, 1 funnel) + 3× Planet 13T (1 flipped showing 3 funnels @ 120° + M3 cbore!)
     import_cad_stl("03_sun_11t.stl", "kit_sun", pal["sun"], (-14, -42, 0.0), (0, 0, 18))
     import_cad_stl("02_planet_13t.stl", "kit_p0", pal["planet"], (14, -26, 0.0), (0, 0, 10))
     import_cad_stl("02_planet_13t.stl", "kit_p1", pal["planet"], (44, -26, 0.0), (0, 0, -18))
     import_cad_stl("02_planet_13t.stl", "kit_p2_inv", pal["planet"], (29, -54, 10.2), (180, 0, 12))
 
-    # RIGHT: 4× identical M3×16 ISO 7380-1 button-head screws lying cleanly on counter!
-    for i in range(4):
-        add_m3_button_head(f"kit_m3_{i}", pal, (50 + i * 8.5, 30, 2.85), (90, 0, 0))
+    # RIGHT: 3× M3×16 ISO 7380-1 button-head screws lying cleanly on counter!
+    for i in range(3):
+        add_m3_button_head(f"kit_m3_{i}", pal, (54 + i * 9.0, 30, 2.85), (90, 0, 0))
 
-    # Brushed steel parts dish holding ALL 9× uniform 29.8 mm needles cleanly!
+    # Brushed steel parts dish holding ALL 10× uniform 29.8 mm needles cleanly!
     add_steel_dish(pal, (108, 34, 0.0))
-    for i in range(9):
-        off = (i - 4.0) * 2.25
+    for i in range(10):
+        off = (i - 4.5) * 2.15
         make_cyl(f"kit_n_{i}", 0.175, CUT_NEEDLE_MM, pal["steel"],
                  (108 + off * 0.85, 34 - 14.5 + off * 0.15, 2.2), rot_deg=(-88, 0, 8), segs=12, bevel_mm=0.0)
 
